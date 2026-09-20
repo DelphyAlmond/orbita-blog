@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+junit*.xml
+
+# Local databases and uploads
+*.db
+*.sqlite3
+backend/media/
+backend/e2e-media/
+backend/.env
+
+# Local quality reports (generated; CI produces fresh ones)
+backend/ruff-report.json
+frontend/eslint-report.json
+frontend/test-results/
+frontend/junit-*.xml
+backend/junit-*.xml
+
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
