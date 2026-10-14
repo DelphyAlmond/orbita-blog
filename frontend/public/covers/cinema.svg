@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#5b68ff"/>
+  <g opacity="0.16"><circle cx="80" cy="480" r="220" fill="#ffffff"/><circle cx="760" cy="40" r="160" fill="#ffffff"/></g>
+  <circle cx="400" cy="250" r="150" fill="none" stroke="#deff5b" stroke-width="26"/><circle cx="400" cy="250" r="22" fill="#deff5b"/><circle cx="400" cy="125" r="26" fill="#deff5b"/><circle cx="400" cy="375" r="26" fill="#deff5b"/><circle cx="275" cy="250" r="26" fill="#deff5b"/><circle cx="525" cy="250" r="26" fill="#deff5b"/><path d="M80 280 Q400 120 720 280" stroke="#deff5b" stroke-width="8" fill="none" opacity="0.7"/>
+  <text x="46" y="482" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="800" fill="#deff5b" letter-spacing="2">cinema</text>
+</svg>
