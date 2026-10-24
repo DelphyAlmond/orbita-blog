@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#131ad3"/>
+  <g opacity="0.16"><circle cx="80" cy="480" r="220" fill="#ffffff"/><circle cx="760" cy="40" r="160" fill="#ffffff"/></g>
+  <circle cx="620" cy="160" r="95" fill="#deff5b" opacity="0.95"/><path d="M60 360 C180 250 260 420 420 300 S650 180 760 260" stroke="#deff5b" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="180" cy="170" r="36" fill="#deff5b"/>
+  <text x="46" y="482" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="800" fill="#deff5b" letter-spacing="2">travel</text>
+</svg>

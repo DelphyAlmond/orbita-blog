@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#131ad3"/>
+  <g opacity="0.16"><circle cx="80" cy="480" r="220" fill="#ffffff"/><circle cx="760" cy="40" r="160" fill="#ffffff"/></g>
+  <circle cx="400" cy="280" r="150" fill="none" stroke="#deff5b" stroke-width="18" stroke-dasharray="28 22"/><circle cx="400" cy="280" r="70" fill="#deff5b"/><circle cx="610" cy="170" r="26" fill="#5b68ff"/><path d="M60 360 C200 200 600 200 740 360" stroke="#deff5b" stroke-width="8" fill="none" opacity="0.5"/>
+  <text x="46" y="482" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="800" fill="#deff5b" letter-spacing="2">orbita</text>
+</svg>
