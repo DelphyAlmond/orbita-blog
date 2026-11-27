@@ -1,0 +1,33 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: sqlite:////data/orbita.db
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-orbita-secret-key}
+      CORS_ORIGINS: http://localhost:8080
+      MEDIA_DIR: /data/media
+      SEED_AUTHOR_USERNAME: valin3story
+      SEED_AUTHOR_PASSWORD: ${SEED_AUTHOR_PASSWORD:-orbita2026}
+      SEED_READER_USERNAME: reader
+      SEED_READER_PASSWORD: ${SEED_READER_PASSWORD:-orbita2026}
+    volumes:
+      - orbita-data:/data
+    ports:
+      - '8000:8000'
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - '8080:80'
+
+volumes:
+  orbita-data:
