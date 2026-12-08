@@ -1,0 +1,108 @@
+{
+  "project": "Orbita blog platform",
+  "generated_at": "2026-12-16T01:00:58",
+  "lint": {
+    "ruff_issues": 0,
+    "eslint_issues": 0,
+    "lint_issues_total": 0
+  },
+  "complexity": {
+    "avg_cyclomatic_complexity": 2.54,
+    "max_cyclomatic_complexity": 21
+  },
+  "coverage": {
+    "backend_line_coverage_pct": 95.65,
+    "backend_branch_coverage_pct": 81.48,
+    "frontend_line_coverage_pct": 52.84,
+    "frontend_branch_coverage_pct": 51.71,
+    "avg_line_coverage_pct": 74.25,
+    "avg_branch_coverage_pct": 66.59
+  },
+  "tests": {
+    "suites": {
+      "backend": {
+        "tests": 90,
+        "passed": 90,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 18.93
+      },
+      "frontend_unit": {
+        "tests": 41,
+        "passed": 41,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 9.42
+      },
+      "e2e": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 9.15
+      }
+    },
+    "total": {
+      "tests": 135,
+      "passed": 135,
+      "failed": 0,
+      "duration_seconds": 37.5
+    }
+  },
+  "size": {
+    "backend_source": {
+      "files": 22,
+      "lines": 2225,
+      "code_lines": 1865
+    },
+    "backend_tests": {
+      "files": 8,
+      "lines": 1145,
+      "code_lines": 906
+    },
+    "frontend_source": {
+      "files": 37,
+      "lines": 4206,
+      "code_lines": 3832
+    },
+    "e2e_tests": {
+      "files": 1,
+      "lines": 155,
+      "code_lines": 127
+    },
+    "total": {
+      "files": 68,
+      "lines": 7731,
+      "code_lines": 6730
+    }
+  },
+  "git": {
+    "commits_total": 28,
+    "commits_per_week": 2.15,
+    "weekly_commit_activity": {
+      "2026-09-14": 1,
+      "2026-09-21": 2,
+      "2026-09-28": 2,
+      "2026-10-05": 3,
+      "2026-10-12": 2,
+      "2026-10-19": 3,
+      "2026-10-26": 3,
+      "2026-11-02": 3,
+      "2026-11-09": 1,
+      "2026-11-16": 3,
+      "2026-11-23": 2,
+      "2026-11-30": 2,
+      "2026-12-07": 1
+    },
+    "avg_commit_changed_files": 5.25,
+    "avg_commit_changed_lines": 578.46,
+    "authors": [
+      "28\tDelphy Almond"
+    ],
+    "last_commit_date": "2026-12-08"
+  },
+  "build": {
+    "frontend_bundle_built": true,
+    "frontend_bundle_files": 54
+  }
+}

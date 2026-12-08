@@ -2,7 +2,7 @@
 # Conventional Commits check for local commits.
 # Enable once per clone:  git config core.hooksPath .githooks
 ROOT="$(git rev-parse --show-toplevel)"
-MSG_FILE="$(git rev-parse --git-dir)/COMMIT_EDITMSG"
+MSG_FILE="$(cd "$(git rev-parse --git-dir)" && pwd -W)/COMMIT_EDITMSG"
 if [ -x "$ROOT/frontend/node_modules/.bin/commitlint" ] || [ -f "$ROOT/frontend/node_modules/.bin/commitlint" ]; then
   cd "$ROOT/frontend" && npx --no-install commitlint --edit "$MSG_FILE"
 else
