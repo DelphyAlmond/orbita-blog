@@ -6,6 +6,12 @@
 
 Orbita — это полнофункциональная блог-платформа: публичная лента публикаций с фильтрами и поиском, страница статьи с комментариями, лайками и закладками, подписки на авторов, панель автора с визуальным редактором (Tiptap) и загрузкой изображений, а также модуль AI-выжимки, который сжимает текст статьи до 480 символов с учётом заданных читателем критериев.
 
+- **Репозиторий:** https://github.com/DelphyAlmond/orbita-blog
+- **Релиз v1.0.0:** https://github.com/DelphyAlmond/orbita-blog/releases/tag/v1.0.0
+- **CI (успешный запуск):** https://github.com/DelphyAlmond/orbita-blog/actions/runs/49647746090
+- **Pull Request #1:** https://github.com/DelphyAlmond/orbita-blog/pull/1
+- **Образы:** `ghcr.io/delphyalmond/orbita-backend`, `ghcr.io/delphyalmond/orbita-frontend`
+
 Дизайн ленты воспроизведён по макету из Figma (файл «Shelter», фрейм `MainFeedPage`, node `1100:567`), остальные страницы выполнены в той же палитре: глубокий синий `#131AD3`, лаймовый `#DEFF5B`, фиолетовый `#5B68FF`.
 
 ## Стек
