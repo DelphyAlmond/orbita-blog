@@ -61,11 +61,16 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Pytest with coverage and JUnit report
         run: |
-          pytest --cov=app --cov-report=term --cov-report=xml --cov-fail-under=85 \
+          python -m pytest --cov=app --cov-report=term --cov-report=xml --cov-fail-under=85 \
                  --junitxml=junit-backend.xml
       - name: Publish test summary
         if: always()
         run: |
+          if [ ! -f junit-backend.xml ]; then
+            echo "### Backend tests" >> "$GITHUB_STEP_SUMMARY"
+            echo "JUnit report was not produced (tests failed to start)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           echo "### Backend tests" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
