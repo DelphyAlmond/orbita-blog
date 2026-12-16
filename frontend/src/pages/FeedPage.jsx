@@ -334,8 +334,10 @@ export default function FeedPage() {
               <div className="relative col-span-1 col-start-13 row-start-1">
                 <div className="absolute left-0 top-[240px] flex w-full flex-col items-center">
                   <PostButton />
-                  <span className="mt-[10px] block w-[130px] text-center font-body text-[12px] leading-[1.15] text-[var(--muted)]">
-                    запустить на орбиту свой пост
+                  <span className="mt-[8px] flex flex-col items-center font-body text-[11px] leading-[1.25] text-[var(--muted)]">
+                    <span>запустить</span>
+                    <span>на орбиту</span>
+                    <span>свой пост</span>
                   </span>
                 </div>
               </div>
@@ -361,8 +363,10 @@ export default function FeedPage() {
 
         <aside className="hidden flex-col items-center gap-5 pt-10 xl:flex">
           <PostButton />
-          <span className="max-w-[170px] text-center font-body text-[12px] leading-snug text-[var(--muted)]">
-            запустить на орбиту свой пост
+          <span className="flex flex-col items-center text-center font-body text-[11px] leading-[1.25] text-[var(--muted)]">
+            <span>запустить</span>
+            <span>на орбиту</span>
+            <span>свой пост</span>
           </span>
         </aside>
       </main>

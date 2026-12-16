@@ -19,7 +19,7 @@ POSTS: list[dict] = [
     {
         "slug": "utro-kotoroe-nachinaetsya-s-dvizheniya",
         "title": "Утро, которое начинается с движения",
-        "category": "lifestyle",
+        "category": "health",
         "cover_url": "/covers/post-photo.jpg",
         "quote": (
             "«Подходящая мини цитата, фраза или девиз. Устанавливается самим автором поста.» "
@@ -57,7 +57,7 @@ POSTS: list[dict] = [
         "slug": "medlennye-puteshestviya",
         "title": "Почему медленные путешествия меняют больше, чем быстрые",
         "category": "travel",
-        "cover_url": "/covers/travel.svg",
+        "cover_url": "/covers/travel.jpg",
         "quote": "«Не спешите увидеть всё — дайте месту увидеть вас.»",
         "quote_author": "Valin3story",
         "track_title": "Coastline",
@@ -86,7 +86,7 @@ POSTS: list[dict] = [
         "slug": "knigi-kotorye-perezhivayut-pereezdy",
         "title": "Книги, которые переживают переезды",
         "category": "books",
-        "cover_url": "/covers/books.svg",
+        "cover_url": "/covers/books.jpg",
         "quote": "«Книжная полка — это автопортрет, который не стыдно показать.»",
         "quote_author": "Valin3story",
         "track_title": "Paper Skies",
@@ -115,7 +115,7 @@ POSTS: list[dict] = [
         "slug": "kak-smotret-kino-vnimatelnee",
         "title": "Как смотреть кино внимательнее",
         "category": "cinema",
-        "cover_url": "/covers/cinema.svg",
+        "cover_url": "/covers/cinema.jpg",
         "quote": "«Хорошее кино не отвечает на вопросы — оно задаёт правильные.»",
         "quote_author": "Valin3story",
         "track_title": "Silver Screen",
@@ -145,7 +145,7 @@ POSTS: list[dict] = [
         "slug": "gorodskie-zhivotnye-sosedi-kotoryh-my-ne-zamechaem",
         "title": "Городские животные: соседи, которых мы не замечаем",
         "category": "animals",
-        "cover_url": "/covers/animals.svg",
+        "cover_url": "/covers/animals.jpg",
         "quote": "«Город принадлежит не только людям — просто мы редко об этом думаем.»",
         "quote_author": "Valin3story",
         "track_title": "Urban Fauna",
@@ -174,7 +174,7 @@ POSTS: list[dict] = [
         "slug": "ucheba-bez-vygoraniya-sistema-malenkih-shagov",
         "title": "Учёба без выгорания: система маленьких шагов",
         "category": "edu",
-        "cover_url": "/covers/edu.svg",
+        "cover_url": "/covers/edu.jpg",
         "quote": "«Маленький шаг, сделанный сегодня, лучше большого плана на завтра.»",
         "quote_author": "Valin3story",
         "track_title": "Focus Loop",
@@ -225,6 +225,7 @@ def seed() -> None:
             hashed_password=hash_password(settings.seed_reader_password),
             role="reader",
             bio="Читатель Orbita",
+            avatar_url="/covers/reader-avatar.jpg",
         )
         db.add_all([author, reader])
         db.commit()
