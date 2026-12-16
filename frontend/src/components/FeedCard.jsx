@@ -77,7 +77,7 @@ function MetricsBubble({ post }) {
     <div
       role="group"
       aria-label={`Просмотры: ${post.views}, лайки: ${post.likes_count}, комментарии: ${post.comments_count}`}
-      className="pointer-events-none absolute left-0 top-0 h-[130px] w-[340px]"
+      className="animate-orbit-float-down pointer-events-none absolute left-0 top-0 h-[130px] w-[340px]"
     >
       <img src={metricsBubble} alt="" className="absolute inset-0 h-full w-full" />
       <div className="absolute inset-0 flex items-center justify-end gap-[10px] px-[34px]">
@@ -208,7 +208,7 @@ function DesktopCard({ post, onBookmark }) {
             src={post.cover_url || defaultCover}
             alt={post.title}
             style={coverMaskStyle}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover"
           />
         </Link>
 
@@ -284,7 +284,7 @@ function MobileCard({ post, onBookmark }) {
           <img
             src={post.cover_url || defaultCover}
             alt={post.title}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover"
           />
         </Link>
 
@@ -341,7 +341,7 @@ export default function FeedCard({ post, onBookmark, compact = false }) {
           <img
             src={post.cover_url || defaultCover}
             alt={post.title}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover"
           />
           <span className="absolute left-4 top-4 rounded-full bg-orbita-lime px-3 py-1 font-display text-[10px] uppercase tracking-wide text-orbita-blue">
             {categoryLabel(post.category)}
