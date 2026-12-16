@@ -120,7 +120,7 @@ function DesktopWidgets({ post }) {
       <MetricsBubble post={post} />
 
       {post.quote && (
-        <div className="absolute left-[-207px] top-[43px] h-[181px] w-[267px]">
+        <div className="absolute left-[-207px] top-[43px] h-[181px] w-[267px] animate-orbit-float-up">
           <img
             src={quoteBubble}
             alt=""
@@ -196,7 +196,7 @@ function DesktopCard({ post, onBookmark }) {
             src={quotePart}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute left-[306px] top-[379px] h-[105px] w-[141px]"
+            className="pointer-events-none absolute left-[306px] top-[379px] h-[105px] w-[141px] animate-orbit-float-up"
           />
         )}
         <Link

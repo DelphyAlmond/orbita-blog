@@ -15,7 +15,7 @@ const PAGE_SIZE = 16 // Figma: scrollable-post-feed-max-16-in-vertical-row
 function SkeletonCard() {
   return (
     <div className="w-full animate-pulse overflow-hidden rounded-[20px] bg-orbita-lime">
-      <div className="h-[230px] bg-orbita-blue/15 sm:h-[300px] min-[1440px]:h-[393px]" />
+      <div className="h-[230px] bg-orbita-blue/15 sm:h-[300px] lg:h-[393px]" />
       <div className="space-y-3 p-6">
         <div className="h-6 w-4/5 rounded-full bg-orbita-blue/15" />
         <div className="h-4 w-full rounded-full bg-orbita-blue/10" />
@@ -124,6 +124,22 @@ export default function FeedPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
+  // Макет рассчитан на 1440 px; на экранах 1024–1439 он масштабируется целиком,
+  // чтобы сетка 14 колонок и координаты Figma оставались одинаковыми.
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window === 'undefined' ? 1440 : window.innerWidth
+  )
+
+  useEffect(() => {
+    if (!isDesktop) return undefined
+    const onResize = () => setViewportWidth(window.innerWidth)
+    onResize()
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [isDesktop])
+
+  const designScale = isDesktop ? Math.min(1, viewportWidth / 1440) : 1
+  const designLeft = isDesktop ? Math.max(0, (viewportWidth - 1440 * designScale) / 2) : 0
 
   useEffect(() => {
     fetchCategories()
@@ -265,49 +281,67 @@ export default function FeedPage() {
   if (isDesktop) {
     return (
       // Страница статична: скроллится только полоса ленты (scrollable-post-feed).
-      <div className="h-screen overflow-hidden bg-[var(--page)] text-[var(--ink)] transition-colors">
-        <Header onRefresh={refresh} refreshing={loading} overlay />
+      <div className="relative h-screen overflow-hidden bg-[var(--page)] text-[var(--ink)] transition-colors">
+        <div
+          className="absolute top-0"
+          style={{
+            left: `${designLeft}px`,
+            width: '1440px',
+            height: `${100 / designScale}vh`,
+            transform: `scale(${designScale})`,
+            transformOrigin: 'top left',
+          }}
+        >
+          <Header onRefresh={refresh} refreshing={loading} overlay />
 
-        <main className="relative mx-auto h-screen w-full max-w-[1440px]">
-          <div className="absolute inset-0 grid grid-cols-[repeat(14,minmax(0,1fr))] gap-x-2">
-            {/* categories-static-but-clickable: колонки 1–4 */}
-            <aside className="relative col-span-4 col-start-1">
-              <div className="absolute left-0 top-[281px] w-full">
-                <CategoryBar categories={categories} active={category} onSelect={selectCategory} />
-              </div>
-            </aside>
-
-            {/* scrollable-post-feed-max-16-in-vertical-row: колонки 5–13 */}
-            <div className="relative col-span-9 col-start-5 h-screen">
-              <section
-                ref={stripRef}
-                onScroll={syncScrollbar}
-                aria-label="Лента публикаций"
-                className="feed-strip absolute inset-x-0 bottom-0 top-[186.89px] overflow-x-hidden overflow-y-auto pb-[80px]"
-              >
-                <div className="grid grid-cols-9 gap-x-2">
-                  <div className="col-span-7">{feedBody}</div>
+          <main className="relative h-full w-[1440px]">
+            <div className="absolute inset-0 grid grid-cols-[repeat(14,minmax(0,1fr))] grid-rows-1 gap-x-2">
+              {/* categories-static-but-clickable: колонки 1–4 */}
+              <aside className="relative col-span-4 col-start-1 row-start-1">
+                <div className="absolute left-0 top-[281px] w-full">
+                  <CategoryBar
+                    categories={categories}
+                    active={category}
+                    onSelect={selectCategory}
+                  />
                 </div>
-              </section>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-[60px] right-[-14px] top-[186px] w-[6px] rounded-full bg-orbita-blue/10"
-              >
-                <div
-                  ref={thumbRef}
-                  className="w-full rounded-full bg-orbita-blue dark:bg-orbita-lime"
-                />
-              </div>
-            </div>
+              </aside>
 
-            {/* post-button: колонка 13, по центру колонки, фиксирована на экране */}
-            <div className="relative col-span-1 col-start-13 row-start-1">
-              <div className="absolute left-0 top-[240px] flex w-full justify-center">
-                <PostButton />
+              {/* scrollable-post-feed-max-16-in-vertical-row: колонки 5–13 */}
+              <div className="relative col-span-9 col-start-5 row-start-1 h-full">
+                <section
+                  ref={stripRef}
+                  onScroll={syncScrollbar}
+                  aria-label="Лента публикаций"
+                  className="feed-strip absolute inset-x-0 bottom-0 top-[186.89px] overflow-x-hidden overflow-y-auto pb-[80px]"
+                >
+                  <div className="grid grid-cols-9 gap-x-2">
+                    <div className="col-span-7">{feedBody}</div>
+                  </div>
+                </section>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[60px] right-[-14px] top-[186px] w-[6px] rounded-full bg-orbita-blue/10"
+                >
+                  <div
+                    ref={thumbRef}
+                    className="w-full rounded-full bg-orbita-blue dark:bg-orbita-lime"
+                  />
+                </div>
+              </div>
+
+              {/* post-button: по центру 13-й колонки */}
+              <div className="relative col-span-1 col-start-13 row-start-1">
+                <div className="absolute left-0 top-[240px] flex w-full flex-col items-center">
+                  <PostButton />
+                  <span className="mt-[10px] block w-[130px] text-center font-body text-[12px] leading-[1.15] text-[var(--muted)]">
+                    запустить на орбиту свой пост
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
     )
   }
@@ -328,7 +362,7 @@ export default function FeedPage() {
         <aside className="hidden flex-col items-center gap-5 pt-10 xl:flex">
           <PostButton />
           <span className="max-w-[170px] text-center font-body text-[12px] leading-snug text-[var(--muted)]">
-            создать свою публикацию в Orbita
+            запустить на орбиту свой пост
           </span>
         </aside>
       </main>

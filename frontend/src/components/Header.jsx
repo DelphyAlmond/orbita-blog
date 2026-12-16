@@ -77,7 +77,7 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
           onChange={(event) => setQuery(event.target.value)}
           placeholder="find new galaxy.."
           aria-label="Поиск по блогу"
-          className="w-full bg-transparent font-trebuchet text-[18px] leading-[0.94] tracking-[-0.72px] text-orbita-blue outline-none placeholder:text-orbita-violet"
+          className="w-full bg-transparent font-trebuchet text-[18px] leading-[0.94] tracking-[-0.72px] text-[#131AD3] caret-[#131AD3] outline-none placeholder:text-[#5B68FF]"
         />
       </form>
 
@@ -138,7 +138,7 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
   return (
     <>
       {overlay ? (
-        <div className="pointer-events-none absolute inset-x-0 top-[52px] z-30 hidden min-[1440px]:block">
+        <div className="pointer-events-none absolute inset-x-0 top-[52px] z-30 hidden lg:block">
           <div className="mx-auto grid w-full max-w-[1440px] grid-cols-[repeat(14,minmax(0,1fr))] gap-x-2">
             <div className="pointer-events-auto relative col-span-12 col-start-2 h-[204px]">
               {wideHeader}
@@ -146,7 +146,7 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
           </div>
         </div>
       ) : (
-        <header className="relative mx-auto hidden h-[204px] w-full max-w-[1440px] min-[1440px]:block">
+        <header className="relative mx-auto hidden h-[204px] w-full max-w-[1440px] lg:block">
           <div className="mx-auto grid h-full w-full grid-cols-[repeat(14,minmax(0,1fr))] gap-x-2">
             <div className="relative col-span-12 col-start-2 h-[204px]">{wideHeader}</div>
           </div>
@@ -154,7 +154,7 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
       )}
 
       {/* Compact header for tablets and phones */}
-      <header className="mx-auto w-full max-w-[1234px] px-4 pt-4 min-[1440px]:hidden">
+      <header className="mx-auto w-full max-w-[1234px] px-4 pt-4 lg:hidden">
         <div className="rounded-[26px] bg-orbita-blue px-4 py-3">
           <div className="flex items-center gap-4">
             <Link to="/" className="shrink-0" aria-label="Orbita — на главную">
@@ -207,7 +207,7 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
               onChange={(event) => setQuery(event.target.value)}
               placeholder="find new galaxy.."
               aria-label="Поиск по блогу"
-              className="w-full bg-transparent font-trebuchet text-[15px] text-orbita-blue outline-none placeholder:text-orbita-violet"
+              className="w-full bg-transparent font-trebuchet text-[15px] text-[#131AD3] caret-[#131AD3] outline-none placeholder:text-[#5B68FF]"
             />
           </form>
         </div>
