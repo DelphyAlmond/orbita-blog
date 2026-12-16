@@ -158,7 +158,7 @@ class SummaryCache(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     text_hash: Mapped[str] = mapped_column(String(64), index=True)
     criteria: Mapped[str] = mapped_column(String(300), default="")
-    max_chars: Mapped[int] = mapped_column(Integer, default=460)
+    max_chars: Mapped[int] = mapped_column(Integer, default=442)
     summary: Mapped[str] = mapped_column(Text)
     provider: Mapped[str] = mapped_column(String(50), default="extractive")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

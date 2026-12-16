@@ -251,12 +251,12 @@ class SubscriptionsResponse(BaseModel):
 class AiSummaryRequest(BaseModel):
     text: Annotated[str, Field(min_length=30, max_length=50000)]
     criteria: Annotated[str, Field(max_length=300)] | None = None
-    max_chars: int = Field(default=460, ge=120, le=1200)
+    max_chars: int = Field(default=442, ge=120, le=1200)
 
 
 class PostSummaryRequest(BaseModel):
     criteria: Annotated[str, Field(max_length=300)] | None = None
-    max_chars: int = Field(default=460, ge=120, le=1200)
+    max_chars: int = Field(default=442, ge=120, le=1200)
 
 
 class AiSummaryResponse(BaseModel):
