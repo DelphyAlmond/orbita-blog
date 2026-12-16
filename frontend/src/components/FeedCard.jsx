@@ -14,6 +14,7 @@ import iconHeartDark from '../assets/figma/icon-heart-dark.svg'
 import iconComment from '../assets/figma/icon-comment.svg'
 import iconCommentDark from '../assets/figma/icon-comment-dark.svg'
 import savePost from '../assets/figma/save-post.svg'
+import savePostDark from '../assets/figma/save-post-dark.svg'
 import { categoryLabel, formatDate, formatNumber, getInitials, pluralize } from '../lib/format'
 import { useTheme } from '../context/ThemeContext'
 import { useIsDesktop } from '../lib/useMediaQuery'
@@ -48,6 +49,8 @@ function Avatar({ author, className = 'h-[36px] w-[36px]' }) {
 // Figma: author-thumbnail — белая плашка у левого края карточки, вне её паддинга,
 // ширина по нику; save-post-button — внутри плашки, заметно крупнее прежнего.
 function AuthorChip({ post, onBookmark, className = '' }) {
+  const { theme } = useTheme()
+  const dark = theme === 'dark'
   return (
     <div
       className={`inline-flex h-[56px] max-w-full items-center gap-[14px] rounded-r-[34px] bg-white pl-[16px] pr-[14px] text-orbita-blue shadow-sm dark:bg-orbita-night dark:text-orbita-lime ${className}`}
@@ -67,7 +70,7 @@ function AuthorChip({ post, onBookmark, className = '' }) {
         className="block h-[42px] w-[42px] shrink-0 transition hover:scale-105"
       >
         <img
-          src={savePost}
+          src={dark ? savePostDark : savePost}
           alt=""
           className={`h-full w-full ${post.is_bookmarked ? 'drop-shadow-[0_0_5px_#deff5b]' : ''}`}
         />
@@ -235,12 +238,12 @@ function DesktopCard({ post, onBookmark }) {
 
         <div className="relative px-[31px] pb-[18px] pt-[492px]">
           <Link to={`/post/${post.slug}`} className="mb-[10px] block max-w-[566px]">
-            <h2 className="line-clamp-2 font-albo text-[24px] leading-[1.12] tracking-[-0.03em] text-orbita-blue dark:text-white">
+            <h2 className="line-clamp-2 font-albo text-[24px] leading-[1.12] tracking-[-0.03em] text-orbita-blue dark:text-orbita-violet">
               {post.title}
             </h2>
           </Link>
           <p
-            className="max-w-[566px] font-body text-[18px] leading-[1.0] tracking-[-0.04em] text-orbita-blue dark:text-white"
+            className="max-w-[566px] font-body text-[18px] leading-[1.0] tracking-[-0.04em] text-orbita-blue dark:text-orbita-violet"
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 8,
@@ -250,7 +253,7 @@ function DesktopCard({ post, onBookmark }) {
           >
             {post.summary}
           </p>
-          <p className="mt-[12px] font-body text-[13px] leading-none text-orbita-blue/75 dark:text-white/75">
+          <p className="mt-[12px] font-body text-[13px] leading-none text-orbita-blue/75 dark:text-orbita-violet/75">
             {formatDate(post.published_at)} · {post.reading_minutes}{' '}
             {pluralize(post.reading_minutes, ['минута', 'минуты', 'минут'])} чтения
           </p>
@@ -307,14 +310,14 @@ function MobileCard({ post, onBookmark }) {
           <AuthorChip post={post} onBookmark={onBookmark} className="mt-[14px]" />
           <div className="mt-4 px-5 sm:px-8">
             <Link to={`/post/${post.slug}`} className="block">
-              <h2 className="font-albo text-[21px] leading-[1.05] tracking-[-0.03em] text-orbita-blue dark:text-white">
+              <h2 className="font-albo text-[21px] leading-[1.05] tracking-[-0.03em] text-orbita-blue dark:text-orbita-violet">
                 {post.title}
               </h2>
             </Link>
-            <p className="mt-2 max-w-[566px] font-body text-[16px] leading-[1.25] tracking-[-0.02em] text-orbita-blue dark:text-white">
+            <p className="mt-2 max-w-[566px] font-body text-[16px] leading-[1.25] tracking-[-0.02em] text-orbita-blue dark:text-orbita-violet">
               {post.summary}
             </p>
-            <p className="mt-3 font-body text-[13px] leading-none text-orbita-blue/75 dark:text-white/75">
+            <p className="mt-3 font-body text-[13px] leading-none text-orbita-blue/75 dark:text-orbita-violet/75">
               {formatDate(post.published_at)} · {post.reading_minutes}{' '}
               {pluralize(post.reading_minutes, ['минута', 'минуты', 'минут'])} чтения
             </p>
