@@ -3,13 +3,16 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import FeedCard from './FeedCard'
+import { ThemeProvider } from '../context/ThemeContext'
 import { samplePost } from '../test/fixtures'
 
 function renderCard(props = {}) {
   return render(
-    <MemoryRouter>
-      <FeedCard post={samplePost} {...props} />
-    </MemoryRouter>
+    <ThemeProvider>
+      <MemoryRouter>
+        <FeedCard post={samplePost} {...props} />
+      </MemoryRouter>
+    </ThemeProvider>
   )
 }
 
@@ -44,9 +47,11 @@ describe('FeedCard', () => {
 
   it('uses the fallback cover when cover_url is empty', () => {
     render(
-      <MemoryRouter>
-        <FeedCard post={{ ...samplePost, cover_url: '' }} />
-      </MemoryRouter>
+      <ThemeProvider>
+        <MemoryRouter>
+          <FeedCard post={{ ...samplePost, cover_url: '' }} />
+        </MemoryRouter>
+      </ThemeProvider>
     )
     const images = screen.getAllByRole('img')
     expect(images.some((image) => image.getAttribute('src') === '/covers/default.svg')).toBe(true)

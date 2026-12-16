@@ -1,16 +1,22 @@
 import { Link } from 'react-router-dom'
-import { Bookmark } from 'lucide-react'
 import coverMask from '../assets/figma/cover-mask.svg'
 import quoteBubble from '../assets/figma/quote-bubble.svg'
+import quoteBubbleDark from '../assets/figma/quote-bubble-dark.svg'
 import quotePart from '../assets/figma/cover-cutout.svg'
+import quotePartDark from '../assets/figma/cover-cutout-dark.svg'
 import metricsBubble from '../assets/figma/metrics-bubble.svg'
+import metricsBubbleDark from '../assets/figma/metrics-bubble-dark.svg'
 import musicBubble from '../assets/figma/music-bubble.svg'
 import musicBack from '../assets/figma/bubble-music-back.svg'
 import iconSeen from '../assets/figma/icon-seen.svg'
+import iconSeenDark from '../assets/figma/icon-seen-dark.svg'
 import iconHeart from '../assets/figma/icon-heart.svg'
+import iconHeartDark from '../assets/figma/icon-heart-dark.svg'
 import iconComment from '../assets/figma/icon-comment.svg'
+import iconCommentDark from '../assets/figma/icon-comment-dark.svg'
 import savePost from '../assets/figma/save-post.svg'
 import { categoryLabel, formatDate, formatNumber, getInitials, pluralize } from '../lib/format'
+import { useTheme } from '../context/ThemeContext'
 import { useIsDesktop } from '../lib/useMediaQuery'
 
 const defaultCover = '/covers/default.svg'
@@ -45,12 +51,12 @@ function Avatar({ author, className = 'h-[36px] w-[36px]' }) {
 function AuthorChip({ post, onBookmark, className = '' }) {
   return (
     <div
-      className={`inline-flex h-[56px] max-w-full items-center gap-[14px] rounded-r-[34px] bg-white pl-[16px] pr-[14px] text-orbita-blue shadow-sm ${className}`}
+      className={`inline-flex h-[56px] max-w-full items-center gap-[14px] rounded-r-[34px] bg-white pl-[16px] pr-[14px] text-orbita-blue shadow-sm dark:bg-orbita-blue dark:text-orbita-lime ${className}`}
     >
       <Avatar author={post.author} />
       <Link
         to={`/post/${post.slug}`}
-        className="max-w-[220px] truncate font-trebuchet text-[20px] leading-[0.94] tracking-[-0.8px] text-orbita-blue"
+        className="max-w-[220px] truncate font-trebuchet text-[20px] leading-[0.94] tracking-[-0.8px] text-orbita-blue dark:text-orbita-lime"
       >
         {post.author.username}
       </Link>
@@ -73,36 +79,42 @@ function AuthorChip({ post, onBookmark, className = '' }) {
 
 // info-metrics-bubble: только отображает метрики, не кликабельная (лайк — на странице поста).
 function MetricsBubble({ post }) {
+  const { theme } = useTheme()
+  const dark = theme === 'dark'
   return (
     <div
       role="group"
       aria-label={`Просмотры: ${post.views}, лайки: ${post.likes_count}, комментарии: ${post.comments_count}`}
       className="animate-orbit-float-down pointer-events-none absolute left-0 top-0 h-[130px] w-[340px]"
     >
-      <img src={metricsBubble} alt="" className="absolute inset-0 h-full w-full" />
+      <img
+        src={dark ? metricsBubbleDark : metricsBubble}
+        alt=""
+        className="absolute inset-0 h-full w-full"
+      />
       <div className="absolute inset-0 flex items-center justify-end gap-[10px] px-[34px]">
         <div className="flex w-[50px] flex-col items-center">
           <span className="flex h-[50px] w-[50px] items-center justify-center">
-            <img src={iconSeen} alt="" className="h-[50px] w-[50px]" />
+            <img src={dark ? iconSeenDark : iconSeen} alt="" className="h-[50px] w-[50px]" />
           </span>
-          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white">
+          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white dark:text-orbita-violet">
             {post.views}
           </span>
         </div>
         <div className="flex w-[50px] flex-col items-center">
           <span className="flex h-[50px] w-[50px] items-center justify-center">
-            <img src={iconHeart} alt="" className="h-[50px] w-[50px]" />
+            <img src={dark ? iconHeartDark : iconHeart} alt="" className="h-[50px] w-[50px]" />
           </span>
-          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white">
+          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white dark:text-orbita-violet">
             {post.likes_count}
           </span>
         </div>
         <div className="flex w-[50px] flex-col items-center">
           {/* В макете comment-icon занимает 50×50 с отступом 15% — сам глиф 35×35 */}
           <span className="flex h-[50px] w-[50px] items-center justify-center">
-            <img src={iconComment} alt="" className="h-[35px] w-[35px]" />
+            <img src={dark ? iconCommentDark : iconComment} alt="" className="h-[35px] w-[35px]" />
           </span>
-          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white">
+          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white dark:text-orbita-violet">
             {post.comments_count}
           </span>
         </div>
@@ -115,6 +127,8 @@ function MetricsBubble({ post }) {
 // abstract-bubble + part-of-quote статичны в паре (-207, +43 от metrics),
 // music-bubble + part-of-music статичны в паре (+37, +175 от metrics).
 function DesktopWidgets({ post }) {
+  const { theme } = useTheme()
+  const dark = theme === 'dark'
   return (
     <div className="pointer-events-none absolute right-[-207px] top-[263.11px] z-20 h-[130px] w-[340px]">
       <MetricsBubble post={post} />
@@ -122,7 +136,7 @@ function DesktopWidgets({ post }) {
       {post.quote && (
         <div className="absolute left-[-207px] top-[43px] h-[181px] w-[267px] animate-orbit-float-up">
           <img
-            src={quoteBubble}
+            src={dark ? quoteBubbleDark : quoteBubble}
             alt=""
             className="absolute left-0 top-[6.04px] h-[174.95px] w-[267px]"
           />
@@ -178,6 +192,8 @@ function DesktopWidgets({ post }) {
 }
 
 function DesktopCard({ post, onBookmark }) {
+  const { theme } = useTheme()
+  const dark = theme === 'dark'
   return (
     <article className="group relative w-full" data-testid="feed-card">
       {/* part-of-music-bubble: всегда сзади main-background-of-the-card (виден справа от карточки) */}
@@ -189,11 +205,11 @@ function DesktopCard({ post, onBookmark }) {
           className="pointer-events-none absolute left-[622px] top-[395.11px] h-[123.5px] w-[176.5px] rotate-180"
         />
       )}
-      <div className="relative min-h-[661.11px] w-full rounded-[20px] bg-orbita-lime shadow-[var(--shadow)]">
+      <div className="relative min-h-[661.11px] w-full rounded-[20px] bg-orbita-lime shadow-[var(--shadow)] dark:bg-orbita-violet">
         {/* part-of-quote-bubble: всегда за masked-picture-to-show-in-post */}
         {post.quote && (
           <img
-            src={quotePart}
+            src={dark ? quotePartDark : quotePart}
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute left-[306px] top-[379px] h-[105px] w-[141px] animate-orbit-float-up"
@@ -248,23 +264,25 @@ function DesktopCard({ post, onBookmark }) {
 }
 
 function MobileMetrics({ post }) {
+  const { theme } = useTheme()
+  const dark = theme === 'dark'
   return (
     <div
       role="group"
       aria-label={`Просмотры: ${post.views}, лайки: ${post.likes_count}, комментарии: ${post.comments_count}`}
-      className="flex flex-wrap items-center gap-[18px] rounded-[22px] bg-orbita-blue px-5 py-3 text-white"
+      className="flex flex-wrap items-center gap-[18px] rounded-[22px] bg-orbita-blue px-5 py-3 text-white dark:bg-orbita-lime dark:text-orbita-violet"
     >
       <span className="flex items-center gap-1.5">
-        <img src={iconSeen} alt="" className="h-[26px] w-[26px]" />
+        <img src={dark ? iconSeenDark : iconSeen} alt="" className="h-[26px] w-[26px]" />
         <span className="font-albo text-[14px]">{formatNumber(post.views)}</span>
       </span>
       <span className="flex items-center gap-1.5">
-        <img src={iconHeart} alt="" className="h-[26px] w-[26px]" />
+        <img src={dark ? iconHeartDark : iconHeart} alt="" className="h-[26px] w-[26px]" />
         <span className="font-albo text-[14px]">{formatNumber(post.likes_count)}</span>
       </span>
       <span className="flex items-center gap-1.5">
         <span className="flex h-[26px] w-[26px] items-center justify-center">
-          <img src={iconComment} alt="" className="h-[18px] w-[18px]" />
+          <img src={dark ? iconCommentDark : iconComment} alt="" className="h-[18px] w-[18px]" />
         </span>
         <span className="font-albo text-[14px]">{formatNumber(post.comments_count)}</span>
       </span>
@@ -275,7 +293,7 @@ function MobileMetrics({ post }) {
 function MobileCard({ post, onBookmark }) {
   return (
     <article className="relative w-full max-w-[716px]" data-testid="feed-card">
-      <div className="rounded-[20px] bg-orbita-lime shadow-[var(--shadow)]">
+      <div className="rounded-[20px] bg-orbita-lime shadow-[var(--shadow)] dark:bg-orbita-violet">
         <Link
           to={`/post/${post.slug}`}
           aria-label={post.title}
