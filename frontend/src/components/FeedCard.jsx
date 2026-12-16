@@ -243,7 +243,7 @@ function DesktopCard({ post, onBookmark }) {
             </h2>
           </Link>
           <p
-            className="max-w-[566px] font-body text-[18px] leading-[1.0] tracking-[-0.04em] text-orbita-blue dark:text-orbita-violet"
+            className="max-w-[566px] font-body text-[18px] leading-[1.0] tracking-[-0.04em] text-orbita-blue dark:text-white"
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 8,
@@ -314,7 +314,7 @@ function MobileCard({ post, onBookmark }) {
                 {post.title}
               </h2>
             </Link>
-            <p className="mt-2 max-w-[566px] font-body text-[16px] leading-[1.25] tracking-[-0.02em] text-orbita-blue dark:text-orbita-violet">
+            <p className="mt-2 max-w-[566px] font-body text-[16px] leading-[1.25] tracking-[-0.02em] text-orbita-blue dark:text-white">
               {post.summary}
             </p>
             <p className="mt-3 font-body text-[13px] leading-none text-orbita-blue/75 dark:text-orbita-violet/75">
