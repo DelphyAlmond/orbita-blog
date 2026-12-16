@@ -23,5 +23,5 @@ export function useMediaQuery(query) {
 }
 
 export function useIsDesktop() {
-  return useMediaQuery('(min-width: 1440px)')
+  return useMediaQuery('(min-width: 1024px)')
 }

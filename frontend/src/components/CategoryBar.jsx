@@ -57,18 +57,13 @@ export default function CategoryBar({ categories = [], active = 'all', onSelect 
 
   return (
     <aside aria-label="Категории" className="w-full">
-      {/* Телефоны: горизонтальная прокрутка */}
+      {/* Телефоны и планшеты (<1024): горизонтальная прокрутка */}
       <div className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-2 lg:hidden">
         {ORDER.map((name) => pill(name, true))}
       </div>
 
-      {/* Планшеты: сетка в несколько строк */}
-      <div className="hidden flex-wrap gap-3 [@media(min-width:1024px)_and_(max-width:1439.98px)]:flex">
-        {ORDER.map((name) => pill(name, true))}
-      </div>
-
-      {/* Десктоп (макет 1440): две половины по 199 px через 8 px */}
-      <div className="hidden h-[438px] w-full items-stretch gap-2 min-[1440px]:flex">
+      {/* Десктоп (макет 1440, при меньшей ширине масштабируется целиком): две половины через 8 px */}
+      <div className="hidden h-[438px] w-full items-stretch gap-2 lg:flex">
         {COLUMNS.map((column, index) => (
           <div
             key={index}
