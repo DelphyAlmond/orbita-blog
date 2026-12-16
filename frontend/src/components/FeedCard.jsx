@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import coverMask from '../assets/figma/cover-mask.svg'
 import quoteBubble from '../assets/figma/quote-bubble.svg'
-import quoteBubbleDark from '../assets/figma/quote-bubble-dark.svg'
 import quotePart from '../assets/figma/cover-cutout.svg'
 import quotePartDark from '../assets/figma/cover-cutout-dark.svg'
 import metricsBubble from '../assets/figma/metrics-bubble.svg'
@@ -51,7 +50,7 @@ function Avatar({ author, className = 'h-[36px] w-[36px]' }) {
 function AuthorChip({ post, onBookmark, className = '' }) {
   return (
     <div
-      className={`inline-flex h-[56px] max-w-full items-center gap-[14px] rounded-r-[34px] bg-white pl-[16px] pr-[14px] text-orbita-blue shadow-sm dark:bg-orbita-blue dark:text-orbita-lime ${className}`}
+      className={`inline-flex h-[56px] max-w-full items-center gap-[14px] rounded-r-[34px] bg-white pl-[16px] pr-[14px] text-orbita-blue shadow-sm dark:bg-orbita-night dark:text-orbita-lime ${className}`}
     >
       <Avatar author={post.author} />
       <Link
@@ -127,8 +126,6 @@ function MetricsBubble({ post }) {
 // abstract-bubble + part-of-quote статичны в паре (-207, +43 от metrics),
 // music-bubble + part-of-music статичны в паре (+37, +175 от metrics).
 function DesktopWidgets({ post }) {
-  const { theme } = useTheme()
-  const dark = theme === 'dark'
   return (
     <div className="pointer-events-none absolute right-[-207px] top-[263.11px] z-20 h-[130px] w-[340px]">
       <MetricsBubble post={post} />
@@ -136,7 +133,7 @@ function DesktopWidgets({ post }) {
       {post.quote && (
         <div className="absolute left-[-207px] top-[43px] h-[181px] w-[267px] animate-orbit-float-up">
           <img
-            src={dark ? quoteBubbleDark : quoteBubble}
+            src={quoteBubble}
             alt=""
             className="absolute left-0 top-[6.04px] h-[174.95px] w-[267px]"
           />
@@ -205,7 +202,7 @@ function DesktopCard({ post, onBookmark }) {
           className="pointer-events-none absolute left-[622px] top-[395.11px] h-[123.5px] w-[176.5px] rotate-180"
         />
       )}
-      <div className="relative min-h-[661.11px] w-full rounded-[20px] bg-orbita-lime shadow-[var(--shadow)] dark:bg-orbita-violet">
+      <div className="relative min-h-[661.11px] w-full rounded-[20px] bg-orbita-lime shadow-[var(--shadow)] dark:bg-black">
         {/* part-of-quote-bubble: всегда за masked-picture-to-show-in-post */}
         {post.quote && (
           <img
@@ -238,12 +235,12 @@ function DesktopCard({ post, onBookmark }) {
 
         <div className="relative px-[31px] pb-[18px] pt-[492px]">
           <Link to={`/post/${post.slug}`} className="mb-[10px] block max-w-[566px]">
-            <h2 className="line-clamp-2 font-display text-[24px] leading-[1.12] tracking-[-0.03em] text-orbita-blue">
+            <h2 className="line-clamp-2 font-albo text-[24px] leading-[1.12] tracking-[-0.03em] text-orbita-blue dark:text-white">
               {post.title}
             </h2>
           </Link>
           <p
-            className="max-w-[566px] font-body text-[18px] leading-[1.0] tracking-[-0.04em] text-orbita-blue"
+            className="max-w-[566px] font-body text-[18px] leading-[1.0] tracking-[-0.04em] text-orbita-blue dark:text-white"
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 8,
@@ -253,7 +250,7 @@ function DesktopCard({ post, onBookmark }) {
           >
             {post.summary}
           </p>
-          <p className="mt-[12px] font-body text-[13px] leading-none text-orbita-blue/75">
+          <p className="mt-[12px] font-body text-[13px] leading-none text-orbita-blue/75 dark:text-white/75">
             {formatDate(post.published_at)} · {post.reading_minutes}{' '}
             {pluralize(post.reading_minutes, ['минута', 'минуты', 'минут'])} чтения
           </p>
@@ -293,7 +290,7 @@ function MobileMetrics({ post }) {
 function MobileCard({ post, onBookmark }) {
   return (
     <article className="relative w-full max-w-[716px]" data-testid="feed-card">
-      <div className="rounded-[20px] bg-orbita-lime shadow-[var(--shadow)] dark:bg-orbita-violet">
+      <div className="rounded-[20px] bg-orbita-lime shadow-[var(--shadow)] dark:bg-black">
         <Link
           to={`/post/${post.slug}`}
           aria-label={post.title}
@@ -310,14 +307,14 @@ function MobileCard({ post, onBookmark }) {
           <AuthorChip post={post} onBookmark={onBookmark} className="mt-[14px]" />
           <div className="mt-4 px-5 sm:px-8">
             <Link to={`/post/${post.slug}`} className="block">
-              <h2 className="font-display text-[21px] leading-[1.05] tracking-[-0.03em] text-orbita-blue">
+              <h2 className="font-albo text-[21px] leading-[1.05] tracking-[-0.03em] text-orbita-blue dark:text-white">
                 {post.title}
               </h2>
             </Link>
-            <p className="mt-2 max-w-[566px] font-body text-[16px] leading-[1.25] tracking-[-0.02em] text-orbita-blue">
+            <p className="mt-2 max-w-[566px] font-body text-[16px] leading-[1.25] tracking-[-0.02em] text-orbita-blue dark:text-white">
               {post.summary}
             </p>
-            <p className="mt-3 font-body text-[13px] leading-none text-orbita-blue/75">
+            <p className="mt-3 font-body text-[13px] leading-none text-orbita-blue/75 dark:text-white/75">
               {formatDate(post.published_at)} · {post.reading_minutes}{' '}
               {pluralize(post.reading_minutes, ['минута', 'минуты', 'минут'])} чтения
             </p>

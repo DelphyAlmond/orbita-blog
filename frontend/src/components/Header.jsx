@@ -5,7 +5,7 @@ import logo from '../assets/figma/logo.svg'
 import headerBubble from '../assets/figma/header-bubble.svg'
 import headerBubbleDark from '../assets/figma/header-bubble-dark.svg'
 import searchIcon from '../assets/figma/search-icon.svg'
-import searchIconDark from '../assets/figma/search-icon-dark.svg'
+import searchIconActive from '../assets/figma/search-icon-active.svg'
 import updateIcon from '../assets/figma/update-feed.svg'
 import updateIconDark from '../assets/figma/update-feed-dark.svg'
 import { useAuth } from '../context/AuthContext'
@@ -29,7 +29,6 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
   const { theme, toggleTheme } = useTheme()
   const dark = theme === 'dark'
   const headerBubbleSrc = dark ? headerBubbleDark : headerBubble
-  const searchIconSrc = dark ? searchIconDark : searchIcon
   const updateIconSrc = dark ? updateIconDark : updateIcon
   const location = useLocation()
   const navigate = useNavigate()
@@ -47,7 +46,11 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
   }
 
   const navClass = ({ isActive }) =>
-    `font-display transition ${isActive ? 'text-orbita-lime' : 'text-white hover:text-orbita-lime'}`
+    `font-display transition ${
+      isActive
+        ? 'text-orbita-lime dark:text-white'
+        : 'text-white hover:text-orbita-lime dark:text-orbita-violet dark:hover:text-white'
+    }`
 
   const wideHeader = (
     <>
@@ -76,15 +79,19 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
       <form
         onSubmit={submitSearch}
         role="search"
-        className="absolute left-[42.79%] top-[calc(12.25%+3px)] z-10 flex h-[85px] w-[42.14%] items-center gap-[16px] rounded-[54px] border-[12px] border-orbita-blue bg-white px-[26px] py-[12px] dark:border-black dark:bg-orbita-violet"
+        className="absolute left-[42.79%] top-[calc(12.25%+3px)] z-10 flex h-[85px] w-[42.14%] items-center gap-[16px] rounded-[54px] border-[12px] border-orbita-blue bg-white px-[26px] py-[12px] dark:border-black dark:bg-orbita-lime"
       >
-        <img src={searchIconSrc} alt="" className="h-[37px] w-[37px] shrink-0" />
+        <img
+          src={query.trim() ? searchIconActive : searchIcon}
+          alt=""
+          className="h-[37px] w-[37px] shrink-0"
+        />
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="find new galaxy.."
           aria-label="Поиск по блогу"
-          className="w-full bg-transparent font-trebuchet text-[18px] leading-[0.94] tracking-[-0.72px] text-[#131AD3] caret-[#131AD3] outline-none placeholder:text-[#5B68FF] dark:text-white dark:caret-white dark:placeholder:text-white"
+          className="w-full bg-transparent font-trebuchet text-[18px] leading-[0.94] tracking-[-0.72px] text-[#131AD3] caret-[#131AD3] outline-none placeholder:text-[#5B68FF]"
         />
       </form>
 
@@ -205,16 +212,16 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
           </div>
           <form
             onSubmit={submitSearch}
-            className="mt-3 flex items-center gap-2 rounded-full border-[5px] border-orbita-blue bg-white px-4 py-2 dark:border-black dark:bg-orbita-violet"
+            className="mt-3 flex items-center gap-2 rounded-full border-[5px] border-orbita-blue bg-white px-4 py-2 dark:border-black dark:bg-orbita-lime"
             role="search"
           >
-            <img src={searchIconSrc} alt="" className="h-5 w-5" />
+            <img src={query.trim() ? searchIconActive : searchIcon} alt="" className="h-5 w-5" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="find new galaxy.."
               aria-label="Поиск по блогу"
-              className="w-full bg-transparent font-trebuchet text-[15px] text-[#131AD3] caret-[#131AD3] outline-none placeholder:text-[#5B68FF] dark:text-white dark:caret-white dark:placeholder:text-white"
+              className="w-full bg-transparent font-trebuchet text-[15px] text-[#131AD3] caret-[#131AD3] outline-none placeholder:text-[#5B68FF]"
             />
           </form>
         </div>
