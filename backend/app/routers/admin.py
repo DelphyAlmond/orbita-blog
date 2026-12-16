@@ -30,7 +30,7 @@ async def _resolve_summary(db: Session, content_text: str, summary: str | None) 
         return summary.strip(), "manual"
     if not content_text:
         return "", "empty"
-    result, provider, _cached = await get_or_create_summary(db, content_text, None, 460)
+    result, provider, _cached = await get_or_create_summary(db, content_text, None, 442)
     return result, provider
 
 

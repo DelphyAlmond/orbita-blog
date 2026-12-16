@@ -242,7 +242,7 @@ def seed() -> None:
                 title=item["title"],
                 content_html=item["content_html"].strip(),
                 content_text=text,
-                summary=extractive_summary(text, 460),
+                summary=extractive_summary(text, 442),
                 cover_url=item["cover_url"],
                 category=item["category"],
                 quote=item["quote"],

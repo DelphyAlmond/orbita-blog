@@ -31,7 +31,7 @@ describe('SummarizerPage', () => {
     expect(api.summarizeText).toHaveBeenCalledWith({
       text: LONG_TEXT,
       criteria: 'о кофе',
-      max_chars: 460,
+      max_chars: 442,
     })
     expect(await screen.findByText('Краткая живая выжимка.')).toBeInTheDocument()
     expect(screen.getByText(/локальный алгоритм/)).toBeInTheDocument()
