@@ -54,7 +54,7 @@ export default function ProfilePage() {
             <p className="font-display text-[11px] uppercase tracking-[0.2em] text-orbita-lime">
               {isAuthor ? 'автор' : 'читатель'}
             </p>
-            <h1 className="mt-1 font-display text-[28px] leading-tight sm:text-[36px]">
+            <h1 className="mt-1 font-trebuchet text-[28px] leading-tight sm:text-[36px]">
               {user?.username}
             </h1>
             <p className="mt-1 text-sm text-white/70">{user?.email}</p>
@@ -92,7 +92,7 @@ export default function ProfilePage() {
       </section>
 
       <section>
-        <h2 className="mb-5 font-display text-[20px] text-[var(--ink)]">Сохранённые статьи</h2>
+        <h2 className="mb-5 font-trebuchet text-[20px] text-[var(--ink)]">Сохранённые статьи</h2>
         {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
         {loading && <p className="text-sm text-[var(--muted)]">Загружаем закладки…</p>}
         {!loading && bookmarks.length === 0 && (

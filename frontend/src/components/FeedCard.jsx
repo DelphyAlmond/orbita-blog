@@ -367,7 +367,7 @@ export default function FeedCard({ post, onBookmark, compact = false }) {
         </Link>
         <div className="flex flex-1 flex-col gap-3 p-5">
           <Link to={`/post/${post.slug}`} className="block">
-            <h2 className="font-display text-[18px] leading-snug text-[var(--ink)] hover:text-orbita-violet">
+            <h2 className="font-albo text-[18px] leading-snug text-[var(--ink)] hover:text-orbita-violet">
               {post.title}
             </h2>
           </Link>

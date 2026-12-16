@@ -52,10 +52,10 @@ export default function LoginPage() {
   return (
     <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-[1.05fr_0.95fr]">
       <div className="rounded-[30px] bg-orbita-blue p-8 text-white sm:p-10">
-        <p className="mb-3 font-display text-[11px] uppercase tracking-[0.25em] text-orbita-lime">
+        <p className="mb-3 font-trebuchet text-[11px] uppercase tracking-[0.25em] text-orbita-lime">
           orbita · вход
         </p>
-        <h1 className="mb-4 font-display text-[34px] leading-tight sm:text-[42px]">
+        <h1 className="mb-4 font-trebuchet text-[34px] leading-tight sm:text-[42px]">
           С возвращением
         </h1>
         <p className="max-w-sm text-sm leading-relaxed text-white/80">
@@ -76,7 +76,7 @@ export default function LoginPage() {
         className="rounded-[30px] border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10"
         noValidate
       >
-        <h2 className="mb-6 font-display text-[22px] text-[var(--ink)]">Вход в аккаунт</h2>
+        <h2 className="mb-6 font-trebuchet text-[22px] text-[var(--ink)]">Вход в аккаунт</h2>
 
         <label className="mb-4 block">
           <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-[var(--muted)]">

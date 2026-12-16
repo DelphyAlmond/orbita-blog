@@ -53,7 +53,7 @@ export default function SubscriptionsPage() {
   if (!user) {
     return (
       <div className="mx-auto max-w-md rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-8 text-center">
-        <h1 className="mb-3 font-display text-[24px] text-[var(--ink)]">Подписки</h1>
+        <h1 className="mb-3 font-trebuchet text-[24px] text-[var(--ink)]">Подписки</h1>
         <p className="mb-6 text-sm leading-relaxed text-[var(--muted)]">
           Чтобы следить за авторами и собирать персональную ленту, войдите в аккаунт Orbita.
         </p>
@@ -76,7 +76,7 @@ export default function SubscriptionsPage() {
           <p className="font-display text-[11px] uppercase tracking-[0.2em] text-orbita-violet">
             персональная лента
           </p>
-          <h1 className="mt-1 font-display text-[30px] leading-tight text-[var(--ink)] sm:text-[40px]">
+          <h1 className="mt-1 font-trebuchet text-[30px] leading-tight text-[var(--ink)] sm:text-[40px]">
             Subscriptions
           </h1>
         </div>
@@ -93,7 +93,7 @@ export default function SubscriptionsPage() {
       )}
 
       <section className="mb-12">
-        <h2 className="mb-4 font-display text-[15px] uppercase tracking-wider text-[var(--muted)]">
+        <h2 className="mb-4 font-trebuchet text-[15px] uppercase tracking-wider text-[var(--muted)]">
           Авторы
         </h2>
         <div className="flex flex-wrap gap-3">
@@ -142,7 +142,7 @@ export default function SubscriptionsPage() {
       </section>
 
       <section>
-        <h2 className="mb-5 font-display text-[15px] uppercase tracking-wider text-[var(--muted)]">
+        <h2 className="mb-5 font-trebuchet text-[15px] uppercase tracking-wider text-[var(--muted)]">
           Статьи авторов, на которых вы подписаны
         </h2>
 

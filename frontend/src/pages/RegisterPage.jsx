@@ -65,10 +65,12 @@ export default function RegisterPage() {
       noValidate
       className="mx-auto max-w-lg rounded-[30px] border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10"
     >
-      <p className="mb-2 font-display text-[11px] uppercase tracking-[0.25em] text-orbita-violet">
+      <p className="mb-2 font-trebuchet text-[11px] uppercase tracking-[0.25em] text-orbita-violet">
         orbita · регистрация
       </p>
-      <h1 className="mb-6 font-display text-[28px] text-[var(--ink)]">Создать аккаунт читателя</h1>
+      <h1 className="mb-6 font-trebuchet text-[28px] text-[var(--ink)]">
+        Создать аккаунт читателя
+      </h1>
 
       <label className="mb-4 block">
         <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
