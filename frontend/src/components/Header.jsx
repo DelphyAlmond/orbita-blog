@@ -108,7 +108,7 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
           to="/login"
           aria-label="войти"
           title="Войти"
-          className="absolute right-[40px] top-[63px] z-10 grid h-[62px] w-[62px] place-items-center rounded-full bg-orbita-lime text-orbita-blue transition hover:brightness-95"
+          className="absolute right-[40px] top-[63px] z-10 grid h-[62px] w-[62px] place-items-center rounded-full bg-orbita-lime text-orbita-blue transition hover:brightness-95 dark:bg-orbita-violet"
         >
           <LogIn size={27} strokeWidth={2.4} />
         </Link>
@@ -203,7 +203,7 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
                 <Link
                   to="/login"
                   aria-label="войти"
-                  className="grid h-9 w-9 place-items-center rounded-full bg-orbita-lime text-orbita-blue"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-orbita-lime text-orbita-blue dark:bg-orbita-violet"
                 >
                   <LogIn size={16} />
                 </Link>
