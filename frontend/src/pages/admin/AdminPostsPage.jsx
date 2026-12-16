@@ -12,7 +12,7 @@ function StatCard({ label, value, accent = false }) {
       }`}
     >
       <p
-        className={`font-display text-[26px] leading-none ${
+        className={`font-albo text-[26px] leading-none ${
           accent ? 'text-orbita-lime' : 'text-[var(--ink)]'
         }`}
       >
@@ -68,7 +68,7 @@ export default function AdminPostsPage() {
           <p className="font-display text-[11px] uppercase tracking-[0.2em] text-orbita-violet">
             панель управления контентом
           </p>
-          <h1 className="mt-1 font-display text-[30px] leading-tight text-[var(--ink)] sm:text-[40px]">
+          <h1 className="mt-1 font-trebuchet text-[30px] leading-tight text-[var(--ink)] sm:text-[40px]">
             Мои публикации
           </h1>
         </div>

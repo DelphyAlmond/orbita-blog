@@ -43,7 +43,7 @@ export default function SummarizerPage() {
         <p className="font-display text-[11px] uppercase tracking-[0.2em] text-orbita-violet">
           модуль суммаризации
         </p>
-        <h1 className="mt-1 font-display text-[30px] leading-tight text-[var(--ink)] sm:text-[40px]">
+        <h1 className="mt-1 font-trebuchet text-[30px] leading-tight text-[var(--ink)] sm:text-[40px]">
           AI-выжимка текста
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">

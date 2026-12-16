@@ -193,7 +193,7 @@ export default function PostEditorPage() {
         >
           <ArrowLeft size={14} /> к публикациям
         </Link>
-        <h1 className="font-display text-[22px] text-[var(--ink)] sm:text-[28px]">
+        <h1 className="font-trebuchet text-[22px] text-[var(--ink)] sm:text-[28px]">
           {isEdit ? 'Редактирование статьи' : 'Новая статья'}
         </h1>
       </div>

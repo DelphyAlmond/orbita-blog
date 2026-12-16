@@ -210,7 +210,7 @@ export default function PostPage() {
   if (error || !post) {
     return (
       <div className="mx-auto max-w-md rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-8 text-center">
-        <h1 className="mb-3 font-display text-[24px] text-[var(--ink)]">Статья не найдена</h1>
+        <h1 className="mb-3 font-trebuchet text-[24px] text-[var(--ink)]">Статья не найдена</h1>
         <p className="mb-6 text-sm text-[var(--muted)]">
           Возможно, публикация удалена или ещё не вышла из черновика.
         </p>
@@ -242,11 +242,7 @@ export default function PostPage() {
             type="button"
             onClick={handleLike}
             aria-label={post.is_liked ? 'Убрать лайк' : 'Нравится'}
-            className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-[12px] transition ${
-              post.is_liked
-                ? 'bg-orbita-blue text-orbita-lime'
-                : 'border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:border-orbita-violet'
-            }`}
+            className="flex items-center gap-2 rounded-full bg-orbita-blue px-5 py-2.5 font-albo text-[12px] text-orbita-lime transition hover:brightness-110"
           >
             <Heart size={15} fill={post.is_liked ? 'currentColor' : 'none'} />
             {formatNumber(post.likes_count)}
@@ -255,11 +251,7 @@ export default function PostPage() {
             type="button"
             onClick={handleBookmark}
             aria-label={post.is_bookmarked ? 'Убрать из закладок' : 'Сохранить в закладки'}
-            className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-[12px] transition ${
-              post.is_bookmarked
-                ? 'bg-orbita-blue text-orbita-lime'
-                : 'border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:border-orbita-violet'
-            }`}
+            className="flex items-center gap-2 rounded-full bg-orbita-blue px-5 py-2.5 font-display text-[12px] text-orbita-lime transition hover:brightness-110"
           >
             <Bookmark size={15} fill={post.is_bookmarked ? 'currentColor' : 'none'} />
             {post.is_bookmarked ? 'в закладках' : 'сохранить'}
@@ -271,7 +263,7 @@ export default function PostPage() {
         <span className="inline-block rounded-full bg-orbita-lime px-4 py-1.5 font-display text-[11px] uppercase tracking-wider text-orbita-blue">
           {categoryLabel(post.category)}
         </span>
-        <h1 className="mt-4 max-w-4xl font-display text-[30px] leading-tight tracking-[-0.02em] text-[var(--ink)] sm:text-[42px]">
+        <h1 className="mt-4 max-w-4xl font-trebuchet text-[30px] leading-tight tracking-[-0.02em] text-[var(--ink)] sm:text-[42px]">
           {post.title}
         </h1>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--muted)]">
@@ -308,7 +300,7 @@ export default function PostPage() {
             <blockquote className="mt-8 rounded-[22px] bg-orbita-violet p-5 text-[15px] leading-snug text-white">
               {post.quote}
               {post.quote_author && (
-                <footer className="mt-2 font-display text-[11px] uppercase tracking-wider text-orbita-lime">
+                <footer className="mt-2 font-trebuchet text-[11px] uppercase tracking-wider text-orbita-lime">
                   — {post.quote_author}
                 </footer>
               )}
@@ -317,7 +309,7 @@ export default function PostPage() {
 
           {/* Comments */}
           <section className="mt-12" aria-label="Комментарии">
-            <h2 className="mb-5 flex items-center gap-2 font-display text-[20px] text-[var(--ink)]">
+            <h2 className="mb-5 flex items-center gap-2 font-trebuchet text-[20px] text-[var(--ink)]">
               <MessageCircle size={18} /> Комментарии
               <span className="text-sm text-[var(--muted)]">({comments.length})</span>
             </h2>
@@ -498,17 +490,17 @@ export default function PostPage() {
           <div className="grid grid-cols-3 gap-2 rounded-[24px] bg-orbita-blue p-4 text-center text-white">
             <div>
               <Eye size={18} className="mx-auto mb-1" />
-              <p className="font-display text-[13px]">{formatNumber(post.views)}</p>
+              <p className="font-albo text-[13px]">{formatNumber(post.views)}</p>
               <p className="text-[10px] text-white/60">просмотров</p>
             </div>
             <div>
               <Heart size={18} className="mx-auto mb-1" />
-              <p className="font-display text-[13px]">{formatNumber(post.likes_count)}</p>
+              <p className="font-albo text-[13px]">{formatNumber(post.likes_count)}</p>
               <p className="text-[10px] text-white/60">лайков</p>
             </div>
             <div>
               <MessageCircle size={18} className="mx-auto mb-1" />
-              <p className="font-display text-[13px]">{formatNumber(post.comments_count)}</p>
+              <p className="font-albo text-[13px]">{formatNumber(post.comments_count)}</p>
               <p className="text-[10px] text-white/60">коммент.</p>
             </div>
           </div>

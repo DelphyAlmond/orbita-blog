@@ -30,7 +30,7 @@ function SearchBadge({ search, onReset }) {
   if (!search) return null
   return (
     <div className="mb-6 flex flex-wrap items-center gap-3">
-      <p className="font-display text-[16px] text-[var(--ink)]">Поиск: «{search}»</p>
+      <p className="font-body text-[16px] text-[var(--ink)]">Поиск: «{search}»</p>
       <button
         type="button"
         onClick={onReset}
@@ -45,7 +45,7 @@ function SearchBadge({ search, onReset }) {
 function EmptyState({ search, onReset }) {
   return (
     <div className="rounded-[24px] border border-dashed border-[var(--line)] bg-[var(--surface)] p-10 text-center">
-      <p className="mb-2 font-display text-[20px] text-[var(--ink)]">Здесь пока тихо</p>
+      <p className="mb-2 font-trebuchet text-[20px] text-[var(--ink)]">Здесь пока тихо</p>
       <p className="mb-5 text-sm text-[var(--muted)]">
         {search
           ? 'По этому запросу публикаций не нашлось. Попробуйте другие слова.'
@@ -90,7 +90,7 @@ function Pagination({ page, pages, onChange }) {
       >
         <ChevronLeft size={18} />
       </button>
-      <span className="font-display text-[13px] text-[var(--muted)]">
+      <span className="font-albo text-[13px] text-[var(--muted)]">
         {page} / {pages}
       </span>
       <button
