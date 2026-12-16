@@ -64,7 +64,7 @@ export default function PostPage() {
   const [commentError, setCommentError] = useState('')
 
   const [criteria, setCriteria] = useState('')
-  const [maxChars, setMaxChars] = useState(480)
+  const [maxChars, setMaxChars] = useState(460)
   const [aiResult, setAiResult] = useState(null)
   const [aiLoading, setAiLoading] = useState(false)
   const [aiError, setAiError] = useState('')
@@ -431,7 +431,7 @@ export default function PostPage() {
                     className="rounded-xl bg-white/70 px-2 py-2 text-xs text-orbita-blue outline-none"
                   >
                     <option value={240}>до 240 симв.</option>
-                    <option value={480}>до 480 симв.</option>
+                    <option value={460}>до 460 симв.</option>
                     <option value={800}>до 800 симв.</option>
                   </select>
                   <button

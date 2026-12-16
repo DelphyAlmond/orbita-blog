@@ -9,7 +9,7 @@ const inputClass =
 export default function SummarizerPage() {
   const [text, setText] = useState('')
   const [criteria, setCriteria] = useState('')
-  const [maxChars, setMaxChars] = useState(480)
+  const [maxChars, setMaxChars] = useState(460)
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -99,7 +99,7 @@ export default function SummarizerPage() {
                 className={inputClass}
               >
                 <option value={240}>240 симв.</option>
-                <option value={480}>480 симв.</option>
+                <option value={460}>460 симв.</option>
                 <option value={800}>800 симв.</option>
               </select>
             </label>

@@ -53,7 +53,7 @@ def text_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def extractive_summary(text: str, max_chars: int = 480, criteria: str | None = None) -> str:
+def extractive_summary(text: str, max_chars: int = 460, criteria: str | None = None) -> str:
     """Build a compact extractive summary that keeps the key meaning of the text.
 
     Sentences are ranked by term frequency, position and optional user criteria
@@ -141,7 +141,7 @@ async def _llm_summary(text: str, criteria: str | None, max_chars: int) -> str:
 
 
 async def summarize_text(
-    text: str, criteria: str | None = None, max_chars: int = 480
+    text: str, criteria: str | None = None, max_chars: int = 460
 ) -> tuple[str, str]:
     """Summarize text and return (summary, provider).
 
