@@ -2,14 +2,46 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Шрифты из папки D:/Fonts, используемые в макете Figma «Shelter» */
+@font-face {
+  font-family: 'Shoptronic SP';
+  src: url('./assets/fonts/ShoptronicSP2.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AA Albo';
+  src: url('./assets/fonts/AAAlbo.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: '5by7';
+  src: url('./assets/fonts/5by7.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: '5by7';
+  src: url('./assets/fonts/5by7_b.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
 @theme {
   --color-orbita-blue: #131ad3;
   --color-orbita-lime: #deff5b;
   --color-orbita-violet: #5b68ff;
   --color-orbita-ink: #0b0b2b;
 
-  --font-display: 'Unbounded', 'Trebuchet MS', sans-serif;
+  --font-display: 'Shoptronic SP', 'Unbounded', 'Trebuchet MS', sans-serif;
   --font-body: 'Onest Variable', 'Trebuchet MS', system-ui, sans-serif;
+  --font-quote: '5by7', 'Onest Variable', 'Trebuchet MS', sans-serif;
+  --font-albo: 'AA Albo', 'Onest Variable', 'Trebuchet MS', sans-serif;
+  --font-trebuchet: 'Trebuchet MS', 'Onest Variable', system-ui, sans-serif;
 }
 
 :root {
@@ -66,6 +98,26 @@ body {
   }
 }
 
+@keyframes orbit-float-up {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes orbit-float-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 @keyframes orbit-spin {
   to {
     transform: rotate(360deg);
@@ -76,8 +128,29 @@ body {
   animation: orbit-float 5s ease-in-out infinite;
 }
 
+.animate-orbit-float-up {
+  animation: orbit-float-up 5s ease-in-out infinite;
+}
+
+.animate-orbit-float-down {
+  animation: orbit-float-down 5s ease-in-out infinite;
+}
+
 .animate-orbit-spin {
   animation: orbit-spin 0.9s linear infinite;
+}
+
+/* Скролл ленты (scrollable-post-feed-max-16-in-vertical-row).
+   Нативный скроллбар скрыт: он сдвигал бы сетку 14 колонок; вместо него
+   рисуется собственный ползунок справа от полосы ленты (см. FeedPage). */
+.feed-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.feed-strip::-webkit-scrollbar {
+  display: none;
+  width: 0;
 }
 
 /* Rich text article rendering (Tiptap HTML) */

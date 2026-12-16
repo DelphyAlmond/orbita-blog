@@ -1,144 +1,333 @@
 import { Link } from 'react-router-dom'
-import { Bookmark, Eye, Heart, MessageCircle } from 'lucide-react'
-import coverCutout from '../assets/figma/cover-cutout.svg'
+import { Bookmark } from 'lucide-react'
+import coverMask from '../assets/figma/cover-mask.svg'
 import quoteBubble from '../assets/figma/quote-bubble.svg'
+import quotePart from '../assets/figma/cover-cutout.svg'
 import metricsBubble from '../assets/figma/metrics-bubble.svg'
 import musicBubble from '../assets/figma/music-bubble.svg'
+import musicBack from '../assets/figma/bubble-music-back.svg'
 import iconSeen from '../assets/figma/icon-seen.svg'
 import iconHeart from '../assets/figma/icon-heart.svg'
 import iconComment from '../assets/figma/icon-comment.svg'
-const defaultCover = '/covers/default.svg'
+import savePost from '../assets/figma/save-post.svg'
 import { categoryLabel, formatDate, formatNumber, getInitials, pluralize } from '../lib/format'
+import { useIsDesktop } from '../lib/useMediaQuery'
 
-function AuthorChip({ post }) {
+const defaultCover = '/covers/default.svg'
+
+const coverMaskStyle = {
+  maskImage: `url("${coverMask}")`,
+  WebkitMaskImage: `url("${coverMask}")`,
+  maskSize: '100% 100%',
+  WebkitMaskSize: '100% 100%',
+  maskRepeat: 'no-repeat',
+  WebkitMaskRepeat: 'no-repeat',
+}
+
+function Avatar({ author, className = 'h-[36px] w-[36px]' }) {
   return (
-    <Link
-      to={`/post/${post.slug}`}
-      className="flex items-center gap-3 rounded-r-[34px] bg-white py-2 pl-3 pr-5 text-orbita-blue shadow-sm"
+    <span
+      className={`block shrink-0 overflow-hidden rounded-full bg-orbita-blue font-display text-[12px] text-orbita-lime ${className}`}
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-orbita-blue font-display text-[12px] text-orbita-lime">
-        {post.author.avatar_url ? (
-          <img
-            src={post.author.avatar_url}
-            alt={post.author.username}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          getInitials(post.author.username)
-        )}
-      </span>
-      <span className="font-body text-[19px] leading-none">{post.author.username}</span>
-    </Link>
+      {author.avatar_url ? (
+        <img src={author.avatar_url} alt={author.username} className="h-full w-full object-cover" />
+      ) : (
+        <span className="grid h-full w-full place-items-center">
+          {getInitials(author.username)}
+        </span>
+      )}
+    </span>
   )
 }
 
-function MetricsInline({ post, onLike }) {
+// Figma: author-thumbnail — белая плашка у левого края карточки, вне её паддинга,
+// ширина по нику; save-post-button — внутри плашки, заметно крупнее прежнего.
+function AuthorChip({ post, onBookmark, className = '' }) {
   return (
-    <div className="flex flex-wrap items-center gap-4 rounded-[22px] bg-orbita-blue px-5 py-3 text-white">
-      <span className="flex items-center gap-2 text-sm">
-        <Eye size={17} /> {formatNumber(post.views)}
-      </span>
+    <div
+      className={`inline-flex h-[56px] max-w-full items-center gap-[14px] rounded-r-[34px] bg-white pl-[16px] pr-[14px] text-orbita-blue shadow-sm ${className}`}
+    >
+      <Avatar author={post.author} />
+      <Link
+        to={`/post/${post.slug}`}
+        className="max-w-[220px] truncate font-trebuchet text-[20px] leading-[0.94] tracking-[-0.8px] text-orbita-blue"
+      >
+        {post.author.username}
+      </Link>
       <button
         type="button"
-        onClick={() => onLike?.(post)}
-        aria-label={post.is_liked ? 'Убрать лайк' : 'Нравится'}
-        className={`flex items-center gap-2 text-sm transition hover:text-orbita-lime ${
-          post.is_liked ? 'text-orbita-lime' : ''
-        }`}
+        onClick={() => onBookmark?.(post)}
+        aria-label={post.is_bookmarked ? 'Убрать из закладок' : 'Сохранить в закладки'}
+        title={post.is_bookmarked ? 'Убрать из закладок' : 'Сохранить в закладки'}
+        className="block h-[42px] w-[42px] shrink-0 transition hover:scale-105"
       >
-        <Heart size={17} fill={post.is_liked ? 'currentColor' : 'none'} />
-        {formatNumber(post.likes_count)}
+        <img
+          src={savePost}
+          alt=""
+          className={`h-full w-full ${post.is_bookmarked ? 'drop-shadow-[0_0_5px_#deff5b]' : ''}`}
+        />
       </button>
-      <span className="flex items-center gap-2 text-sm">
-        <MessageCircle size={17} /> {formatNumber(post.comments_count)}
+    </div>
+  )
+}
+
+// info-metrics-bubble: только отображает метрики, не кликабельная (лайк — на странице поста).
+function MetricsBubble({ post }) {
+  return (
+    <div
+      role="group"
+      aria-label={`Просмотры: ${post.views}, лайки: ${post.likes_count}, комментарии: ${post.comments_count}`}
+      className="pointer-events-none absolute left-0 top-0 h-[130px] w-[340px]"
+    >
+      <img src={metricsBubble} alt="" className="absolute inset-0 h-full w-full" />
+      <div className="absolute inset-0 flex items-center justify-end gap-[10px] px-[34px]">
+        <div className="flex w-[50px] flex-col items-center">
+          <span className="flex h-[50px] w-[50px] items-center justify-center">
+            <img src={iconSeen} alt="" className="h-[50px] w-[50px]" />
+          </span>
+          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white">
+            {post.views}
+          </span>
+        </div>
+        <div className="flex w-[50px] flex-col items-center">
+          <span className="flex h-[50px] w-[50px] items-center justify-center">
+            <img src={iconHeart} alt="" className="h-[50px] w-[50px]" />
+          </span>
+          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white">
+            {post.likes_count}
+          </span>
+        </div>
+        <div className="flex w-[50px] flex-col items-center">
+          {/* В макете comment-icon занимает 50×50 с отступом 15% — сам глиф 35×35 */}
+          <span className="flex h-[50px] w-[50px] items-center justify-center">
+            <img src={iconComment} alt="" className="h-[35px] w-[35px]" />
+          </span>
+          <span className="mt-[8px] font-albo text-[14px] leading-[0.94] tracking-[-0.49px] text-white">
+            {post.comments_count}
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Блоки привязаны к info-metrics-bubble (всегда есть) в точных координатах мака:
+// abstract-bubble + part-of-quote статичны в паре (-207, +43 от metrics),
+// music-bubble + part-of-music статичны в паре (+37, +175 от metrics).
+function DesktopWidgets({ post }) {
+  return (
+    <div className="pointer-events-none absolute right-[-207px] top-[263.11px] h-[130px] w-[340px]">
+      <MetricsBubble post={post} />
+
+      {/* part-of-music-bubble: нижний слой, повёрнут на 180° как в макете */}
+      {post.track_title && (
+        <img
+          src={musicBack}
+          alt=""
+          className="absolute left-[39px] top-[131.89px] h-[123.5px] w-[176.5px] rotate-180"
+        />
+      )}
+
+      {post.quote && (
+        <div className="absolute left-[-207px] top-[43px] h-[181px] w-[267px]">
+          <img
+            src={quotePart}
+            alt=""
+            className="absolute left-[-70px] top-[72.89px] h-[105px] w-[141px]"
+          />
+          <img
+            src={quoteBubble}
+            alt=""
+            className="absolute left-0 top-[6.04px] h-[174.95px] w-[267px]"
+          />
+          <div className="absolute left-[211px] top-[37px] flex gap-2">
+            <span className="block h-[10px] w-[10px] rounded-[10px] bg-orbita-lime" />
+            <span className="block h-[10px] w-[10px] rounded-[10px] bg-orbita-blue" />
+          </div>
+          <div className="absolute left-0 top-[62px] flex h-[119px] w-[267px] items-center justify-center overflow-hidden px-[12px] py-[16px]">
+            <p
+              className="font-quote text-[16px] leading-[0.94] tracking-[-0.64px] text-white"
+              style={{
+                display: '-webkit-box',
+                WebkitLineClamp: 5,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                width: '239px',
+              }}
+            >
+              {post.quote}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {post.track_title && (
+        <div className="absolute left-[37px] top-[175px] h-[134px] w-[184px]">
+          <img
+            src={musicBubble}
+            alt=""
+            className="absolute left-0 top-0 h-[133.5px] w-[184px] rotate-180"
+          />
+          <div className="absolute left-[142px] top-[48px] flex gap-2">
+            <span className="block h-[10px] w-[10px] rounded-[10px] bg-orbita-lime" />
+            <span className="block h-[10px] w-[10px] rounded-[10px] bg-white" />
+          </div>
+          <div className="absolute inset-0 flex h-[134px] w-[184px] flex-col gap-[9px] overflow-hidden p-[14px]">
+            <p className="h-[22px] w-full overflow-hidden text-ellipsis whitespace-nowrap font-display text-[10px] leading-[22px] tracking-[-0.4px] text-orbita-lime">
+              {post.track_artist || 'orbita.fm'}
+            </p>
+            <p className="h-[26px] w-full overflow-hidden text-ellipsis whitespace-nowrap pr-[30px] font-display text-[14px] leading-[26px] tracking-[-0.56px] text-white">
+              {post.track_title}
+            </p>
+            <div className="h-[40px] w-[154px] max-w-full shrink-0 overflow-hidden rounded-[3px] bg-orbita-violet">
+              <div className="h-full w-2/3 animate-pulse rounded-[3px] bg-white/25" />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function DesktopCard({ post, onBookmark }) {
+  return (
+    <article className="group relative w-full" data-testid="feed-card">
+      <div className="relative min-h-[661.11px] w-full rounded-[20px] bg-orbita-lime shadow-[var(--shadow)]">
+        <Link
+          to={`/post/${post.slug}`}
+          aria-label={post.title}
+          className="absolute left-0 top-0 block h-[393px] w-full overflow-hidden"
+        >
+          <img
+            src={post.cover_url || defaultCover}
+            alt={post.title}
+            style={coverMaskStyle}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+        </Link>
+
+        <DesktopWidgets post={post} />
+
+        <AuthorChip
+          post={post}
+          onBookmark={onBookmark}
+          className="absolute left-0 top-[420.5px] z-10"
+        />
+
+        <div className="relative px-[31px] pb-[18px] pt-[492px]">
+          <Link to={`/post/${post.slug}`} className="block max-w-[566px]">
+            <h2 className="line-clamp-2 font-display text-[22px] leading-[1.0] tracking-[-0.03em] text-orbita-blue">
+              {post.title}
+            </h2>
+          </Link>
+          <p
+            className="mt-[6px] max-w-[566px] font-body text-[18px] leading-[0.96] tracking-[-0.04em] text-orbita-blue"
+            style={{
+              display: '-webkit-box',
+              WebkitLineClamp: 8,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+            }}
+          >
+            {post.summary}
+          </p>
+          <p className="mt-[10px] font-body text-[13px] leading-none text-orbita-blue/75">
+            {formatDate(post.published_at)} · {post.reading_minutes}{' '}
+            {pluralize(post.reading_minutes, ['минута', 'минуты', 'минут'])} чтения
+          </p>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function MobileMetrics({ post }) {
+  return (
+    <div
+      role="group"
+      aria-label={`Просмотры: ${post.views}, лайки: ${post.likes_count}, комментарии: ${post.comments_count}`}
+      className="flex flex-wrap items-center gap-[18px] rounded-[22px] bg-orbita-blue px-5 py-3 text-white"
+    >
+      <span className="flex items-center gap-1.5">
+        <img src={iconSeen} alt="" className="h-[26px] w-[26px]" />
+        <span className="font-albo text-[14px]">{formatNumber(post.views)}</span>
+      </span>
+      <span className="flex items-center gap-1.5">
+        <img src={iconHeart} alt="" className="h-[26px] w-[26px]" />
+        <span className="font-albo text-[14px]">{formatNumber(post.likes_count)}</span>
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="flex h-[26px] w-[26px] items-center justify-center">
+          <img src={iconComment} alt="" className="h-[18px] w-[18px]" />
+        </span>
+        <span className="font-albo text-[14px]">{formatNumber(post.comments_count)}</span>
       </span>
     </div>
   )
 }
 
-function Widgets({ post, onLike }) {
+function MobileCard({ post, onBookmark }) {
   return (
-    <div className="pointer-events-none absolute inset-0 hidden min-[1400px]:block">
-      {/* Metrics bubble — blue shape on the right (Figma: info-metrics-bubble) */}
-      <div
-        className="pointer-events-auto absolute right-[-207px] top-[262px] h-[130px] w-[340px]"
-        style={{ backgroundImage: `url("${metricsBubble}")`, backgroundSize: '100% 100%' }}
-      >
-        <div className="flex h-full items-end justify-end gap-3 pb-[22px] pr-[30px]">
-          <div className="flex flex-col items-center gap-1">
-            <img src={iconSeen} alt="" className="h-9 w-9" />
-            <span className="font-display text-[11px] text-white">{formatNumber(post.views)}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => onLike?.(post)}
-            aria-label={post.is_liked ? 'Убрать лайк' : 'Нравится'}
-            className="flex flex-col items-center gap-1 transition hover:-translate-y-0.5"
-          >
-            <img
-              src={iconHeart}
-              alt=""
-              className={`h-9 w-9 ${post.is_liked ? 'drop-shadow-[0_0_6px_#deff5b]' : ''}`}
-            />
-            <span
-              className={`font-display text-[11px] ${
-                post.is_liked ? 'text-orbita-lime' : 'text-white'
-              }`}
-            >
-              {formatNumber(post.likes_count)}
-            </span>
-          </button>
-          <div className="flex flex-col items-center gap-1">
-            <img src={iconComment} alt="" className="h-9 w-9" />
-            <span className="font-display text-[11px] text-white">
-              {formatNumber(post.comments_count)}
-            </span>
+    <article className="relative w-full max-w-[716px]" data-testid="feed-card">
+      <div className="rounded-[20px] bg-orbita-lime shadow-[var(--shadow)]">
+        <Link
+          to={`/post/${post.slug}`}
+          aria-label={post.title}
+          className="group block h-[230px] overflow-hidden rounded-t-[20px] sm:h-[300px]"
+        >
+          <img
+            src={post.cover_url || defaultCover}
+            alt={post.title}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+        </Link>
+
+        <div className="pb-5">
+          <AuthorChip post={post} onBookmark={onBookmark} className="mt-[14px]" />
+          <div className="mt-4 px-5 sm:px-8">
+            <Link to={`/post/${post.slug}`} className="block">
+              <h2 className="font-display text-[21px] leading-[1.05] tracking-[-0.03em] text-orbita-blue">
+                {post.title}
+              </h2>
+            </Link>
+            <p className="mt-2 max-w-[566px] font-body text-[16px] leading-[1.25] tracking-[-0.02em] text-orbita-blue">
+              {post.summary}
+            </p>
+            <p className="mt-3 font-body text-[13px] leading-none text-orbita-blue/75">
+              {formatDate(post.published_at)} · {post.reading_minutes}{' '}
+              {pluralize(post.reading_minutes, ['минута', 'минуты', 'минут'])} чтения
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Quote bubble — violet card overlapping the card's right corner */}
-      {post.quote && (
-        <div
-          className="pointer-events-auto absolute left-[376px] top-[228px] flex h-[181px] w-[267px] items-center overflow-hidden px-4 pb-3 pt-8"
-          style={{ backgroundImage: `url("${quoteBubble}")`, backgroundSize: '100% 100%' }}
-        >
-          <div className="absolute right-6 top-3 flex gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-orbita-lime" />
-            <span className="h-2 w-2 rounded-full bg-orbita-blue" />
-          </div>
-          <p className="line-clamp-5 font-body text-[13px] leading-[1.15] tracking-[-0.02em] text-white">
+      <div className="mt-4 flex flex-wrap items-start gap-3">
+        <MobileMetrics post={post} />
+        {post.quote && (
+          <p className="max-w-[420px] rounded-[18px] bg-orbita-violet px-4 py-3 font-quote text-[16px] leading-[1.05] text-white">
             {post.quote}
           </p>
-        </div>
-      )}
-
-      {/* Music bubble — bottom right corner */}
-      {post.track_title && (
-        <div
-          className="pointer-events-auto absolute right-[-88px] top-[438px] flex h-[134px] w-[184px] flex-col gap-1 overflow-hidden p-3.5"
-          style={{ backgroundImage: `url("${musicBubble}")`, backgroundSize: '100% 100%' }}
-        >
-          <div className="absolute right-4 top-3 flex gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-orbita-lime" />
-            <span className="h-2 w-2 rounded-full bg-white" />
+        )}
+        {post.track_title && (
+          <div className="flex w-[184px] flex-col gap-1 overflow-hidden rounded-[16px] bg-orbita-blue p-3.5 text-white">
+            <p className="truncate font-display text-[10px] tracking-[-0.04em] text-orbita-lime">
+              {post.track_artist || 'orbita.fm'}
+            </p>
+            <p className="truncate font-display text-[14px] leading-tight tracking-[-0.04em]">
+              {post.track_title}
+            </p>
+            <div className="mt-1 h-[40px] w-full overflow-hidden rounded-[3px] bg-orbita-violet">
+              <div className="h-full w-2/3 animate-pulse rounded-[3px] bg-white/25" />
+            </div>
           </div>
-          <p className="font-display text-[9px] uppercase leading-none tracking-[0.08em] text-orbita-lime">
-            {post.track_artist || 'orbita.fm'}
-          </p>
-          <p className="truncate font-display text-[12px] leading-tight text-white">
-            {post.track_title}
-          </p>
-          <div className="mt-1 h-[40px] w-full overflow-hidden rounded-[3px] bg-orbita-violet">
-            <div className="h-full w-2/3 animate-pulse rounded-[3px] bg-white/25" />
-          </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </article>
   )
 }
 
-export default function FeedCard({ post, onLike, onBookmark, compact = false }) {
+export default function FeedCard({ post, onBookmark, compact = false }) {
+  const isDesktop = useIsDesktop()
   if (compact) {
     return (
       <article className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow)] transition hover:-translate-y-1">
@@ -168,71 +357,11 @@ export default function FeedCard({ post, onLike, onBookmark, compact = false }) 
     )
   }
 
-  return (
-    <article className="relative w-full max-w-[716px]" data-testid="feed-card">
-      <div className="overflow-hidden rounded-[20px] bg-orbita-lime shadow-[var(--shadow)]">
-        <Link
-          to={`/post/${post.slug}`}
-          className="group relative block h-[260px] overflow-hidden sm:h-[330px] xl:h-[393px]"
-        >
-          <img
-            src={post.cover_url || defaultCover}
-            alt={post.title}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-          />
-          <span className="absolute left-5 top-5 rounded-full bg-orbita-lime px-4 py-1.5 font-display text-[11px] uppercase tracking-wide text-orbita-blue">
-            {categoryLabel(post.category)}
-          </span>
-          <img
-            src={coverCutout}
-            alt=""
-            className="pointer-events-none absolute bottom-0 right-0 h-[84px] w-[113px]"
-          />
-        </Link>
-
-        <div className="relative px-5 pb-7 sm:px-8">
-          <div className="-mt-5 mb-4 flex flex-wrap items-center gap-3">
-            <AuthorChip post={post} />
-            <button
-              type="button"
-              onClick={() => onBookmark?.(post)}
-              aria-label={post.is_bookmarked ? 'Убрать из закладок' : 'Сохранить в закладки'}
-              className="grid h-9 w-9 place-items-center rounded-full bg-orbita-blue text-orbita-lime transition hover:scale-105"
-            >
-              <Bookmark size={16} fill={post.is_bookmarked ? 'currentColor' : 'none'} />
-            </button>
-          </div>
-
-          <Link to={`/post/${post.slug}`} className="block">
-            <h2 className="mb-2 font-display text-[18px] leading-snug text-orbita-blue sm:text-[21px]">
-              {post.title}
-            </h2>
-            <p className="max-w-[566px] text-[15px] leading-[1.35] tracking-[-0.01em] text-orbita-blue sm:text-[17px]">
-              {post.summary}
-            </p>
-          </Link>
-
-          <div className="mt-4 flex flex-wrap items-center gap-3 font-body text-[13px] text-orbita-blue/75">
-            <span>{formatDate(post.published_at)}</span>
-            <span>·</span>
-            <span>
-              {post.reading_minutes}{' '}
-              {pluralize(post.reading_minutes, ['минута', 'минуты', 'минут'])} чтения
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-3 min-[1400px]:hidden">
-        <MetricsInline post={post} onLike={onLike} />
-        {post.quote && (
-          <p className="max-w-[420px] rounded-[18px] bg-orbita-violet px-4 py-3 text-sm leading-snug text-white">
-            {post.quote}
-          </p>
-        )}
-      </div>
-
-      <Widgets post={post} onLike={onLike} />
-    </article>
+  // Десктопная (1440, макет Figma) и мобильная версии карточки.
+  // onLike намеренно не принимается: пузырь метрик не кликабельный.
+  return isDesktop ? (
+    <DesktopCard post={post} onBookmark={onBookmark} />
+  ) : (
+    <MobileCard post={post} onBookmark={onBookmark} />
   )
 }
