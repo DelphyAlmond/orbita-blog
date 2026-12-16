@@ -41,12 +41,12 @@ export default function CategoryBar({ categories = [], active = 'all', onSelect 
             ? `whitespace-nowrap rounded-[34px] px-[20px] py-[13px] font-display text-[16px] leading-[0.94] tracking-[-0.03em] transition lg:px-[22px] lg:py-[15px] lg:text-[18px] ${
                 isActive
                   ? 'bg-orbita-blue text-orbita-lime'
-                  : 'bg-orbita-lime text-orbita-blue hover:-translate-y-0.5 hover:brightness-95'
+                  : 'bg-orbita-lime text-orbita-blue hover:-translate-y-0.5 hover:brightness-95 dark:bg-orbita-violet'
               }`
             : `whitespace-nowrap rounded-[34px] px-[26px] py-[18px] font-display text-[22px] leading-[0.94] tracking-[-0.77px] transition ${
                 isActive
                   ? 'bg-orbita-blue text-orbita-lime'
-                  : 'bg-orbita-lime text-orbita-blue hover:brightness-95'
+                  : 'bg-orbita-lime text-orbita-blue hover:brightness-95 dark:bg-orbita-violet'
               }`
         }
       >
