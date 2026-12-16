@@ -58,7 +58,7 @@ describe('FeedPage', () => {
       category: undefined,
       search: undefined,
       page: 1,
-      size: 4,
+      size: 16,
     })
   })
 
@@ -85,11 +85,11 @@ describe('FeedPage', () => {
     expect(await screen.findByText(/Не удалось загрузить ленту/)).toBeInTheDocument()
   })
 
-  it('redirects guests to login when they try to like', async () => {
+  it('redirects guests to login when they try to bookmark', async () => {
     renderFeed()
     await screen.findByText('Городское утро')
-    await userEvent.click(screen.getAllByRole('button', { name: 'Нравится' })[0])
-    expect(api.toggleLike).not.toHaveBeenCalled()
+    await userEvent.click(screen.getAllByRole('button', { name: 'Сохранить в закладки' })[0])
+    expect(api.toggleBookmark).not.toHaveBeenCalled()
     expect(await screen.findByText('login-page')).toBeInTheDocument()
   })
 })

@@ -19,7 +19,6 @@ describe('FeedCard', () => {
     expect(screen.getByRole('heading', { name: 'Городское утро' })).toBeInTheDocument()
     expect(screen.getByText(samplePost.summary)).toBeInTheDocument()
     expect(screen.getByText('author')).toBeInTheDocument()
-    expect(screen.getByText('Lifestyle')).toBeInTheDocument()
     expect(screen.getAllByText('120').length).toBeGreaterThan(0)
   })
 
@@ -29,20 +28,18 @@ describe('FeedCard', () => {
     expect(links.some((link) => link.getAttribute('href') === '/post/sample-post')).toBe(true)
   })
 
-  it('calls onLike and onBookmark', async () => {
-    const onLike = vi.fn()
+  it('calls onBookmark and has no clickable like in the metrics bubble', async () => {
     const onBookmark = vi.fn()
-    renderCard({ onLike, onBookmark })
-    await userEvent.click(screen.getAllByRole('button', { name: 'Нравится' })[0])
-    expect(onLike).toHaveBeenCalledWith(samplePost)
+    renderCard({ onBookmark })
+    expect(screen.queryByRole('button', { name: 'Нравится' })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Сохранить в закладки' }))
     expect(onBookmark).toHaveBeenCalledWith(samplePost)
   })
 
-  it('renders a compact variant without widgets', () => {
+  it('renders a compact variant with the category label', () => {
     renderCard({ compact: true })
     expect(screen.getByRole('heading', { name: 'Городское утро' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Нравится' })).not.toBeInTheDocument()
+    expect(screen.getByText('Lifestyle')).toBeInTheDocument()
   })
 
   it('uses the fallback cover when cover_url is empty', () => {
