@@ -313,18 +313,18 @@ export default function FeedPage() {
                   ref={stripRef}
                   onScroll={syncScrollbar}
                   aria-label="Лента публикаций"
-                  className="feed-strip absolute inset-x-0 bottom-0 top-0 z-0 overflow-x-hidden overflow-y-auto pb-[80px]"
+                  className="feed-strip absolute inset-x-0 bottom-0 top-[52px] z-0 overflow-x-hidden overflow-y-auto pb-[80px]"
                 >
-                  {/* Пустой плейсхолдер: полоса скролла начинается от верха экрана,
+                  {/* Пустой плейсхолдер: полоса скролла начинается на уровне header-bubble (52px),
                       но первая карточка при отображении стоит на прежнем уровне 186.89px. */}
-                  <div aria-hidden="true" className="h-[186.89px] shrink-0" />
+                  <div aria-hidden="true" className="h-[134.89px] shrink-0" />
                   <div className="grid grid-cols-9 gap-x-2">
                     <div className="col-span-7">{feedBody}</div>
                   </div>
                 </section>
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-[60px] right-[-14px] top-0 w-[6px] rounded-full bg-orbita-blue/10 dark:bg-white/15"
+                  className="pointer-events-none absolute bottom-[60px] right-[-14px] top-[52px] w-[6px] rounded-full bg-orbita-blue/10 dark:bg-white/15"
                 >
                   <div
                     ref={thumbRef}
