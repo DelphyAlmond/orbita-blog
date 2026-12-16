@@ -196,7 +196,7 @@ function DesktopCard({ post, onBookmark }) {
         <Link
           to={`/post/${post.slug}`}
           aria-label={post.title}
-          className="absolute left-0 top-0 block h-[393px] w-full overflow-hidden"
+          className="absolute left-0 top-0 z-10 block h-[393px] w-full overflow-hidden"
         >
           <img
             src={post.cover_url || defaultCover}
