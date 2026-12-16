@@ -127,7 +127,7 @@ export default function PostEditorPage() {
       const data = await summarizeText({
         text,
         criteria: criteria.trim() || null,
-        max_chars: 480,
+        max_chars: 460,
       })
       setForm((current) => ({ ...current, summary: data.summary }))
       setAiNote(
@@ -253,7 +253,7 @@ export default function PostEditorPage() {
               onChange={update('summary')}
               rows={4}
               maxLength={1200}
-              placeholder="Краткое описание статьи (до 480 символов). Оставьте пустым — модуль AI сделает выжимку автоматически при сохранении."
+              placeholder="Краткое описание статьи (до 460 символов). Оставьте пустым — модуль AI сделает выжимку автоматически при сохранении."
               aria-label="Краткое описание"
               className={inputClass}
             />

@@ -116,25 +116,11 @@ function MetricsBubble({ post }) {
 // music-bubble + part-of-music статичны в паре (+37, +175 от metrics).
 function DesktopWidgets({ post }) {
   return (
-    <div className="pointer-events-none absolute right-[-207px] top-[263.11px] h-[130px] w-[340px]">
+    <div className="pointer-events-none absolute right-[-207px] top-[263.11px] z-20 h-[130px] w-[340px]">
       <MetricsBubble post={post} />
-
-      {/* part-of-music-bubble: нижний слой, повёрнут на 180° как в макете */}
-      {post.track_title && (
-        <img
-          src={musicBack}
-          alt=""
-          className="absolute left-[39px] top-[131.89px] h-[123.5px] w-[176.5px] rotate-180"
-        />
-      )}
 
       {post.quote && (
         <div className="absolute left-[-207px] top-[43px] h-[181px] w-[267px]">
-          <img
-            src={quotePart}
-            alt=""
-            className="absolute left-[-70px] top-[72.89px] h-[105px] w-[141px]"
-          />
           <img
             src={quoteBubble}
             alt=""
@@ -166,19 +152,21 @@ function DesktopWidgets({ post }) {
           <img
             src={musicBubble}
             alt=""
-            className="absolute left-0 top-0 h-[133.5px] w-[184px] rotate-180"
+            className="absolute left-0 top-0 h-[133.5px] w-[184px] -scale-x-100"
           />
-          <div className="absolute left-[142px] top-[48px] flex gap-2">
-            <span className="block h-[10px] w-[10px] rounded-[10px] bg-orbita-lime" />
-            <span className="block h-[10px] w-[10px] rounded-[10px] bg-white" />
-          </div>
           <div className="absolute inset-0 flex h-[134px] w-[184px] flex-col gap-[9px] overflow-hidden p-[14px]">
             <p className="h-[22px] w-full overflow-hidden text-ellipsis whitespace-nowrap font-display text-[10px] leading-[22px] tracking-[-0.4px] text-orbita-lime">
               {post.track_artist || 'orbita.fm'}
             </p>
-            <p className="h-[26px] w-full overflow-hidden text-ellipsis whitespace-nowrap pr-[30px] font-display text-[14px] leading-[26px] tracking-[-0.56px] text-white">
-              {post.track_title}
-            </p>
+            <div className="flex h-[26px] w-full items-center gap-[8px]">
+              <p className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap font-display text-[14px] leading-[26px] tracking-[-0.56px] text-white">
+                {post.track_title}
+              </p>
+              <span className="flex shrink-0 gap-2">
+                <span className="block h-[10px] w-[10px] rounded-[10px] bg-orbita-lime" />
+                <span className="block h-[10px] w-[10px] rounded-[10px] bg-white" />
+              </span>
+            </div>
             <div className="h-[40px] w-[154px] max-w-full shrink-0 overflow-hidden rounded-[3px] bg-orbita-violet">
               <div className="h-full w-2/3 animate-pulse rounded-[3px] bg-white/25" />
             </div>
@@ -192,7 +180,25 @@ function DesktopWidgets({ post }) {
 function DesktopCard({ post, onBookmark }) {
   return (
     <article className="group relative w-full" data-testid="feed-card">
+      {/* part-of-music-bubble: всегда сзади main-background-of-the-card (виден справа от карточки) */}
+      {post.track_title && (
+        <img
+          src={musicBack}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[622px] top-[395.11px] h-[123.5px] w-[176.5px] rotate-180"
+        />
+      )}
       <div className="relative min-h-[661.11px] w-full rounded-[20px] bg-orbita-lime shadow-[var(--shadow)]">
+        {/* part-of-quote-bubble: всегда за masked-picture-to-show-in-post */}
+        {post.quote && (
+          <img
+            src={quotePart}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[306px] top-[379px] h-[105px] w-[141px]"
+          />
+        )}
         <Link
           to={`/post/${post.slug}`}
           aria-label={post.title}
@@ -211,17 +217,17 @@ function DesktopCard({ post, onBookmark }) {
         <AuthorChip
           post={post}
           onBookmark={onBookmark}
-          className="absolute left-0 top-[420.5px] z-10"
+          className="absolute left-0 top-[420.5px] z-30"
         />
 
         <div className="relative px-[31px] pb-[18px] pt-[492px]">
-          <Link to={`/post/${post.slug}`} className="block max-w-[566px]">
-            <h2 className="line-clamp-2 font-display text-[22px] leading-[1.0] tracking-[-0.03em] text-orbita-blue">
+          <Link to={`/post/${post.slug}`} className="mb-[10px] block max-w-[566px]">
+            <h2 className="line-clamp-2 font-display text-[24px] leading-[1.12] tracking-[-0.03em] text-orbita-blue">
               {post.title}
             </h2>
           </Link>
           <p
-            className="mt-[6px] max-w-[566px] font-body text-[18px] leading-[0.96] tracking-[-0.04em] text-orbita-blue"
+            className="max-w-[566px] font-body text-[18px] leading-[1.0] tracking-[-0.04em] text-orbita-blue"
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 8,
@@ -231,7 +237,7 @@ function DesktopCard({ post, onBookmark }) {
           >
             {post.summary}
           </p>
-          <p className="mt-[10px] font-body text-[13px] leading-none text-orbita-blue/75">
+          <p className="mt-[12px] font-body text-[13px] leading-none text-orbita-blue/75">
             {formatDate(post.published_at)} · {post.reading_minutes}{' '}
             {pluralize(post.reading_minutes, ['минута', 'минуты', 'минут'])} чтения
           </p>

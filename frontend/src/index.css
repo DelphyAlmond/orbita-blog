@@ -108,16 +108,6 @@ body {
   }
 }
 
-@keyframes orbit-float-down {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(4px);
-  }
-}
-
 @keyframes orbit-spin {
   to {
     transform: rotate(360deg);
@@ -130,10 +120,6 @@ body {
 
 .animate-orbit-float-up {
   animation: orbit-float-up 5s ease-in-out infinite;
-}
-
-.animate-orbit-float-down {
-  animation: orbit-float-down 5s ease-in-out infinite;
 }
 
 .animate-orbit-spin {

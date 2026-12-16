@@ -10,7 +10,7 @@ export default function PostButton() {
       to={target}
       aria-label="Создать публикацию"
       title="Создать публикацию"
-      className="block w-[76px] transition duration-300 hover:rotate-12 hover:scale-105 xl:w-[96px]"
+      className="block w-[72px] transition duration-300 hover:rotate-12 hover:scale-105 min-[1440px]:w-[84px]"
     >
       <img src={postButton} alt="" className="h-auto w-full" />
     </Link>

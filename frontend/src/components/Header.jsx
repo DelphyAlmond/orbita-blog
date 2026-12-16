@@ -5,7 +5,6 @@ import logo from '../assets/figma/logo.svg'
 import headerBubble from '../assets/figma/header-bubble.svg'
 import searchIcon from '../assets/figma/search-icon.svg'
 import updateIcon from '../assets/figma/update-feed.svg'
-import updateIconBack from '../assets/figma/update-feed-back.svg'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import { getInitials } from '../lib/format'
@@ -106,19 +105,13 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
         onClick={toggleTheme}
         aria-label="Переключить тему"
         title={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
-        className="absolute right-[136px] top-[28px] z-10 grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white transition hover:bg-orbita-lime hover:text-orbita-blue"
+        className="absolute right-[134px] top-[26px] z-10 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white transition hover:bg-orbita-lime hover:text-orbita-blue"
       >
-        {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
       </button>
 
-      {/* update-feed-button: 62×62, второй круг #CCFF00 под ним с той же анимацией вниз */}
+      {/* update-feed-button: 62×62 */}
       <div className="absolute left-[160.3px] top-[123.5px] z-20 h-[62px] w-[62px]">
-        <img
-          src={updateIconBack}
-          alt=""
-          aria-hidden="true"
-          className="animate-orbit-float-down pointer-events-none absolute left-0 top-[48px] h-[62px] w-[62px]"
-        />
         {onRefresh ? (
           <button
             type="button"
@@ -180,9 +173,9 @@ export default function Header({ onRefresh, refreshing = false, overlay = false 
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Переключить тему"
-                className="grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white transition hover:bg-orbita-lime hover:text-orbita-blue"
+                className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white transition hover:bg-orbita-lime hover:text-orbita-blue"
               >
-                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
               </button>
               {user ? (
                 <Link

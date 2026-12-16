@@ -300,9 +300,9 @@ export default function FeedPage() {
               </div>
             </div>
 
-            {/* post-button: колонка 13, фиксирована на экране */}
+            {/* post-button: колонка 13, по центру колонки, фиксирована на экране */}
             <div className="relative col-span-1 col-start-13 row-start-1">
-              <div className="absolute left-0 top-[240px] w-[96px]">
+              <div className="absolute left-0 top-[240px] flex w-full justify-center">
                 <PostButton />
               </div>
             </div>

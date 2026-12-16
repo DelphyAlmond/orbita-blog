@@ -74,7 +74,7 @@ describe('PostPage', () => {
     await waitFor(() =>
       expect(api.summarizePost).toHaveBeenCalledWith('sample-post', {
         criteria: 'о привычках',
-        max_chars: 480,
+        max_chars: 460,
       })
     )
     expect(await screen.findByText('Новая выжимка по критериям.')).toBeInTheDocument()
